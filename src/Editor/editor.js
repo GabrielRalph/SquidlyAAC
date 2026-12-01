@@ -41,6 +41,27 @@ class DropDownBasic extends SvgPlus {
         this.onSelect(value);
     }
 }
+class IconOptions extends DropDownBasic {
+    constructor(onSelect){
+        super(onSelect);
+        this.classList.add("icon-list")
+        const options = this["__+"].OPTIONS;
+        options.forEach(([icon, value, title]) => {
+            const el = this.createChild("div", {
+                class: "pad",
+                events: {click: () => this.select(value)}
+            })
+            if (icon) el.createChild(Icon, {}, icon);
+            el.createChild("span", {content: title})
+            el.value = value;
+        });
+    }
+
+    getOptionByValue(value) {
+        return [...this.children].find(c => c.value == value);
+    }
+}
+
 
 class FontSizeList extends DropDownBasic {
     constructor(onSelect) {
@@ -85,37 +106,6 @@ class FontSizeList extends DropDownBasic {
     }
 }
 
-class LabelPositionOptions extends DropDownBasic {
-    constructor(onSelect) {
-        super(onSelect);
-        this.classList.add("icon-list")
-        const options = LabelPositionOptions.OPTIONS;
-        options.forEach(([icon, value, title]) => {
-            const el = this.createChild("div", {
-                class: "pad",
-                events: {click: () => this.select(value)}
-            })
-            el.createChild(Icon, {}, icon);
-            el.createChild("span", {content: title})
-            el.value = value;
-        });
-    }
-
-    getOptionByValue(value) {
-        return [...this.children].find(c => c.value == value);
-    }
-
-
-    static get OPTIONS() {
-        return [
-            ["e-label-at-left", "left", "Label On Left"],
-            ["e-label-at-right", "right", "Label On Right"],
-            ["e-label-at-top", false, "Label On Top"],
-            ["e-label-at-bottom", true, "Label On Bottom"]
-        ]
-    }
-}
-
 
 class ExportOptions extends DropDownBasic {
     constructor(onSelect) {
@@ -128,6 +118,28 @@ class ExportOptions extends DropDownBasic {
                 content: opt
             });
         });
+    }
+}
+
+
+class LabelPositionOptions extends IconOptions {
+    static get OPTIONS() {
+        return [
+            ["e-label-at-left", "left", "Label On Left"],
+            ["e-label-at-right", "right", "Label On Right"],
+            ["e-label-at-top", false, "Label On Top"],
+            ["e-label-at-bottom", true, "Label On Bottom"]
+        ]
+    }
+}
+
+class CardTypeOptions extends IconOptions {
+    static get OPTIONS() {
+        return [
+            ["e-plain-type", "plain", "Plain"],
+            ["e-folder-type", "folder", "Folder"],
+            [null, null, "Auto"]
+        ]
     }
 }
 
@@ -706,6 +718,22 @@ const TOP_TOOLS = [
                     // this.icon.value = "e-label-at-" + (labelAtBottom ? "bottom" : "top")
                 }
 
+            },
+            {
+                name: "cardType",
+                icon: "e-plain-type",
+                onSelection(editor) {
+                    this.toggleAttribute("disabled", editor.selection.length == 0);
+                    let cardType = editor.getSelectionProperty("card_type");
+                    if (typeof cardType !== "string") {
+                        let loadsBoard = editor.getSelectionProperty("load_board");
+                        cardType = loadsBoard ? "folder" : "plain"
+                    }
+                    this.icon.value =`e-${cardType}-type`
+                },
+                onClick(editor) {
+                    editor.pickCardType(this);
+                }
             }
         ]
     },
@@ -1501,6 +1529,11 @@ class OpenBoardEditor extends ShadowElement {
 
     async pickLabelPosition(tool) {
         await this.#createDropDown(tool, "label_at_bottom", LabelPositionOptions);
+    }
+
+
+    async pickCardType(tool) {
+        this.#createDropDown(tool, "card_type", CardTypeOptions)
     }
 
     /* ~~~~~~~~~~~~~~~~~~~~~~~~~~ EXPORT BOARD ~~~~~~~~~~~~~~~~~~~~~~~~~~ */

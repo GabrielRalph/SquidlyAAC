@@ -327,6 +327,13 @@ class OBButton extends OpenBoardObject {
 
 
     /**
+     * The type of card background
+     * @type {?("plain" | "folder")}
+     */
+    card_type = null
+
+
+    /**
      * Returns whether the button is considered "empty",
      * @returns {boolean} true if the button has no label, image, or background color; false otherwise.
      */

@@ -75,10 +75,12 @@ class AACButton extends GridIcon {
         const button = board.getButtonByID(button_id);
         const image = board.getImageByID(button.image_id);
         const symbol = image ? image.resolvedURL : null;
+
+        const cardType = button.card_type || (button.load_board ? "folder" : "plain")
         super({
             displayValue: button.label,
             symbol: symbol,
-            type: button.load_board ? "folder" : "plain",
+            type: cardType,
             colorTheme: "white",
             events: {
                 "access-click": (e) => this.dispatchEvent(new AACClick(e, button, this))
