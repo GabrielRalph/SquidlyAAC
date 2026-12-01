@@ -446,7 +446,7 @@ class AACBoard extends ShadowElement {
 
         back(e) {
             debug.log("back", this.historyString);
-            return this.gotoBoard(this.#history[this.#history.length - 2], e);
+            this.goBack(e);
         },
 
         /**  @this {AACBoard} */
@@ -594,6 +594,7 @@ class AACBoard extends ShadowElement {
         this.#setBoard(manager.rootBoard)
         this.#onStateChange(new AccessEvent("manager-set"), "history", "holdBoard", "text", "caretPosition");
     }
+
     get manager() {
         return this.#manager;
     }
@@ -631,6 +632,19 @@ class AACBoard extends ShadowElement {
         }
 
         return transistionPromise;
+    }
+
+    /**
+     * Go back to the last board, clears hold page if the current board is held.
+     * @param {Event} e 
+     */
+    goBack(e) {
+        const currentBoard = this.#history[this.#history.length - 1];
+        const lastBoard = this.#history[this.#history.length - 2];
+        if (currentBoard == this.#holdBoard) {
+            this.#holdBoard = null;
+        }
+        this.gotoBoard(lastBoard, e);
     }
     
     static get usedStyleSheets() {
