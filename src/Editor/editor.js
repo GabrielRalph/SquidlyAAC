@@ -1495,7 +1495,6 @@ class OpenBoardEditor extends ShadowElement {
                 try {
                     const text = await file.text();
                     const board = JSON.parse(text);
-                    console.log(board)
                     this.updateBoard(board);
                 } catch (e) {
                     console.error("Failed to import board:", e);    

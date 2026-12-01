@@ -118,7 +118,7 @@ class Debugger {
 
     logStart(mode, info, ...args) {
         if (this.isLogOn) {
-            console.groupCollapsed(`%c${this.name}: ${mode}`, this.style, info);
+            console.groupCollapsed(`%c${this.name}: ${mode}`, this.style, info ?? "");
             if (args.length > 0) {
                 console.log(...args);
             }
