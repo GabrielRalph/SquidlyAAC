@@ -25,8 +25,8 @@ access-textarea textarea {
 }
 
 
-.grid-icon[label-at-bottom] .content,
-.grid-icon[card="folder"][label-at-bottom] .content {
+.grid-icon[label-at-bottom="true"] .content,
+.grid-icon[card="folder"][label-at-bottom="true"] .content {
     padding-bottom: calc( 2 * var(--_cpad-top));
 }
 
