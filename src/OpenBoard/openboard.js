@@ -257,7 +257,7 @@ class OBButton extends OpenBoardObject {
     /**
      * A boolean indicating whether the label should 
      * be displayed at the bottom of the image.
-     * @type {boolean}
+     * @type {boolean | "left" | "right"}
      */
     label_at_bottom = false;
 

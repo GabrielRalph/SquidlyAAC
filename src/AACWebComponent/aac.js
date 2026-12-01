@@ -93,7 +93,10 @@ class AACButton extends GridIcon {
 
         this.toggleAttribute("bold", button.bold);
         this.toggleAttribute("italic", button.italic);
-        this.toggleAttribute("label-at-bottom", button.label_at_bottom)
+
+        if (button.label_at_bottom) {
+            this.setAttribute("label-at-bottom", button.label_at_bottom)
+        }
 
         this.styles = Object.fromEntries(
             Object.entries(button.colorTheme)

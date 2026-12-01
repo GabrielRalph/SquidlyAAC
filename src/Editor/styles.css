@@ -598,7 +598,19 @@ color-picker .inputs {
     border-top: var(--panel-border);
 }
 
+.selection-list.icon-list {
+    min-width: unset
+}
+.selection-list.icon-list i-bw,
+.selection-list.icon-list i-c {
+    font-size: 2em;
+}
 
+.selection-list.icon-list > div {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /* ~~~~~~~~~~~~~~~~~ Linked Board Tools ~~~~~~~~~~~~~~~~~ */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */

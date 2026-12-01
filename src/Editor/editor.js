@@ -85,6 +85,38 @@ class FontSizeList extends DropDownBasic {
     }
 }
 
+class LabelPositionOptions extends DropDownBasic {
+    constructor(onSelect) {
+        super(onSelect);
+        this.classList.add("icon-list")
+        const options = LabelPositionOptions.OPTIONS;
+        options.forEach(([icon, value, title]) => {
+            const el = this.createChild("div", {
+                class: "pad",
+                events: {click: () => this.select(value)}
+            })
+            el.createChild(Icon, {}, icon);
+            el.createChild("span", {content: title})
+            el.value = value;
+        });
+    }
+
+    getOptionByValue(value) {
+        return [...this.children].find(c => c.value == value);
+    }
+
+
+    static get OPTIONS() {
+        return [
+            ["e-label-at-left", "left", "Label On Left"],
+            ["e-label-at-right", "right", "Label On Right"],
+            ["e-label-at-top", false, "Label On Top"],
+            ["e-label-at-bottom", true, "Label On Bottom"]
+        ]
+    }
+}
+
+
 class ExportOptions extends DropDownBasic {
     constructor(onSelect) {
         super(onSelect);
@@ -338,7 +370,6 @@ const Tools = {
     }
 }
 // #endregion TOOLBAR TOOLS
-
 
 
 /*****************************************************************************
@@ -660,12 +691,19 @@ const TOP_TOOLS = [
                 icon: "e-label-at-top",
                 onSelection(editor) {
                     this.toggleAttribute("disabled", editor.selection.length == 0);
-                    let labelAtBottom = !!editor.getSelectionProperty("label_at_bottom");
-                    this.icon.value = "e-label-at-" + (labelAtBottom ? "bottom" : "top")
+                    let labelAtBottom = editor.getSelectionProperty("label_at_bottom");
+                    let key = "top";
+                    switch(labelAtBottom){
+                        case true: key = "bottom"; break;
+                        case "left": key = "left"; break;
+                        case "right": key = "right"; break;
+                    }
+                    this.icon.value = "e-label-at-" + key;
                 },
                 onClick(editor) {
-                    let labelAtBottom = editor.toggleProperty("label_at_bottom")
-                    this.icon.value = "e-label-at-" + (labelAtBottom ? "bottom" : "top")
+                    editor.pickLabelPosition(this)
+                    // let labelAtBottom = editor.toggleProperty("label_at_bottom")
+                    // this.icon.value = "e-label-at-" + (labelAtBottom ? "bottom" : "top")
                 }
 
             }
@@ -1443,7 +1481,6 @@ class OpenBoardEditor extends ShadowElement {
     }
 
 
-
     increaseFontSize() {
         const buttons = this.#board.getButtonsByID(this.selection);
         for (let button of buttons) {
@@ -1459,6 +1496,12 @@ class OpenBoardEditor extends ShadowElement {
         }
         this.#updateBoard();
     }   
+
+    /* ~~~~~~~~~~~~~~~~~~~~~~~~~~ LABEL POSITION DROP DOWN ~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+    async pickLabelPosition(tool) {
+        await this.#createDropDown(tool, "label_at_bottom", LabelPositionOptions);
+    }
 
     /* ~~~~~~~~~~~~~~~~~~~~~~~~~~ EXPORT BOARD ~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
