@@ -247,7 +247,7 @@ const VARIANT_KEY_OPTIONS = {
 FB.initialise();
 const T = new Debugger("Symbols(Text)", `color: orange;`)
 const S = new Debugger("Symbols(Semantic)", `color: rgb(17, 154, 227);`)
-T.forced = S.forced = true;
+// T.forced = S.forced = true;
 
 
 

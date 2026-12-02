@@ -6,6 +6,7 @@ const MAX_COLUMNS = 20;
 class ActionsSimple {
     
     openWordFinder = { on: false }
+
     holdPage = { on: false }
 
     space = { 
@@ -51,142 +52,167 @@ class ActionsSimple {
         level: null,
     }
 
+    openYouTube = {
+        on: false,
+        link: null,
+    }
+
+
+    customAudio = {
+        on: false,
+        link: null,
+    }
+
     ACTION_PARSERS = {
-        "hold_page": (action) => { this.holdPage.on = true; },
-        "hold": (action) => { this.holdPage.on = true; },
+        "hold_page":        () => { this.holdPage.on = true; },
+        "hold":             () => { this.holdPage.on = true; },
 
-        "speak": (action) => { this.speak.on = true; },
-
-        "speak_last_word": (action) => { 
+        "speak":            () => { this.speak.on = true; },
+        "speak_last_word":  () => { 
             this.speak.on = true; 
             this.speak.mode = "last_word";
         },
 
-        "space": (action) => { this.space.on = true; },
-        "open_word_finder": (action) => { this.openWordFinder.on = true; },
+        "space":            () => { this.space.on = true; },
+        "open_word_finder": () => { this.openWordFinder.on = true; },
 
-        "inflect_s": (action) => { 
+        "inflect_s":        () => { 
             this.inflect.on = true; 
             this.inflect.mode = "s";
         },
-        "inflect_ing": (action) => { 
+        "inflect_ing":      () => { 
             this.inflect.on = true; 
             this.inflect.mode = "ing";
         },
-        "inflect_ed": (action) => {
+        "inflect_ed":       () => {
             this.inflect.on = true; 
             this.inflect.mode = "ed";
         },
-        "inflect_er": (action) => {
+        "inflect_er":       () => {
             this.inflect.on = true; 
             this.inflect.mode = "er";
         },
-        "inflect_est": (action) => {
+        "inflect_est":      () => {
             this.inflect.on = true; 
             this.inflect.mode = "est";
         },
 
 
-        "insert_text": (action) => {
+        "insert_text":      (action) => {
             this.addText.on = true;
             this.addText.value = action.value;
             this.addText.newWord = true;
         },
-        "append_text": (action) => {
+        "append_text":      (action) => {
             this.addText.on = true;
             this.addText.value = action.value;
             this.addText.newWord = false;
         },
 
-        "delete_word": (action) => {
+        "delete_word": () => {
             this.clearText.on = true;
             this.clearText.mode = "word";
         },
-        "backspace": (action) => {
+        "backspace":   () => {
             this.clearText.on = true;
             this.clearText.mode = "backspace";
         },
-        "clear": (action) => {
+        "clear":       () => {
             this.clearText.on = true;
             this.clearText.mode = "all";
         },
 
 
-        "cursor_up": (action) => {
+        "cursor_up":    () => {
             this.moveCursor.on = true;
             this.moveCursor.direction = "up";
             this.moveCursor.amount = 1;
         },
-        "cursor_down": (action) => {
+        "cursor_down":  () => {
             this.moveCursor.on = true;
             this.moveCursor.direction = "down";
             this.moveCursor.amount = 1;
         },
-        "cursor_left": (action) => {
+        "cursor_left":  () => {
             this.moveCursor.on = true;
             this.moveCursor.direction = "left";
             this.moveCursor.amount = 1;
         },
-        "cursor_right": (action) => {
+        "cursor_right": () => {
             this.moveCursor.on = true;
             this.moveCursor.direction = "right";
             this.moveCursor.amount = 1;
         },
 
-
-        "volume_up": (action) => {
+        "volume_up": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = "up";
         },
-        "volume_down": (action) => {
+        "volume_down": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = "down";
         },
-        "volume_mute": (action) => {
+        "volume_mute": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = "mute";
         },
-        "volume_1": (action) => {
+        "volume_1": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.1;
         },
-        "volume_2": (action) => {
+        "volume_2": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.2;
         },
-        "volume_3": (action) => {
+        "volume_3": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.3;
         },
-        "volume_4": (action) => {
+        "volume_4": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.4;
         },
-        "volume_5": (action) => {
+        "volume_5": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.5;
         },
-        "volume_6": (action) => {
+        "volume_6": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.6;
         },
-        "volume_7": (action) => {
+        "volume_7": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.7;
         },
-        "volume_8": (action) => {
+        "volume_8": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.8;
         },
-        "volume_9": (action) => {
+        "volume_9": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 0.9;
         },
-        "volume_10": (action) => {
+        "volume_10": () => {
             this.changeVolume.on = true;
             this.changeVolume.level = 1.0;
+        },
+
+
+        "open_youtube": (action) => {
+            if (action.value) {
+                this.openYouTube.on = true;
+                this.openYouTube.link = action.value[0]
+            }
+        },
+
+        "custom_audio": (action) => {
+            if (action.value) {
+                this.customAudio.on = true;
+                this.customAudio.link = action.value[0]
+            }
         }
     }
+
     ACTION_APPLIERS = {
         clearText: (actions, button) => {
             if (this.clearText.on) {
@@ -203,9 +229,10 @@ class ActionsSimple {
         addText: (actions, button) => {
             if (this.addText.on) {
                 let mode = this.addText.newWord ? "insert_text" : "append_text";
+                let type = this.addText.newWord ? "&" : "+";
                 let value = this.addText.value;
                 value = ActionsSimple.sameAsLabel(value, button) ? null : value;
-                actions.push({mode, value});
+                actions.push({type, mode, value});
 
                 // if (this.addText.utterance) {
                 button.setProperty("vocalization", this.addText.utterance ?? null);
@@ -229,8 +256,6 @@ class ActionsSimple {
 
 
        
-
-
         moveCursor: (actions, button) => {
             if (this.moveCursor.on) {
                 let direction = this.moveCursor.direction;
@@ -260,6 +285,16 @@ class ActionsSimple {
         },
 
         holdPage: (actions, button) => this.holdPage.on && actions.push({mode: "hold"}),
+
+        openYouTube: (actions, button) => this.openYouTube.on && actions.push({
+            mode: "open_youtube", 
+            value: [this.openYouTube.link]
+        }),
+
+        customAudio: (actions, button) => this.customAudio.on && actions.push({
+            mode: "custom_audio", 
+            value: [this.customAudio.link]
+        })
     }
 
     /** @param {OBButtonEditable} button */
@@ -304,7 +339,7 @@ class ActionsSimple {
     }
 
     static get basicActions() {
-        return ["holdPage", "speak", "openWordFinder", "clearText", "navigation", "moveCursor", "space", "pulralise", "changeVolume"];
+        return ["holdPage", "speak", "openWordFinder", "clearText", "navigation", "moveCursor", "space", "pulralise", "changeVolume", "openYouTube", "customAudio"];
     }
 
     static make(value, button) {

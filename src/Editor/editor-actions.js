@@ -339,7 +339,6 @@ class SpeakAction extends Action {
 	}
 }
 
-
 class ClearTextAction extends Action {
 	constructor(actionsSimple) {
 		super("Clear Text", "Choose all, word, or backspace to remove text.");
@@ -370,6 +369,64 @@ class ClearTextAction extends Action {
 	}
 	get key() {
 		return "clearText";
+	}
+}
+
+
+class OpenYouTubeAction extends Action {
+	constructor(actionsSimple, editor) {
+		super("Open YouTube", "Opens a YouTube video.");
+
+		let openYouTube = actionsSimple.openYouTube;
+		this.on.checked = openYouTube.on;
+		this.linkInput = this.main.createChild("input", {
+			class: "main b-all",
+			placeholder: "YouTube URL",	
+			value: openYouTube.link || "",
+			events: {
+				change: () => this.onValueChange()
+			}
+		});
+	}
+
+	get value() {
+		let value = this.linkInput.value.trim();
+		return {
+			on: this.on.checked,
+			link: value,
+		}
+	}
+	get key() {
+		return "openYouTube";
+	}
+}
+
+
+class CustomAudioAction extends Action {
+	constructor(actionsSimple, editor) {
+		super("Custom Audio", "Plays a custom audio file.");
+
+		let customAudio = actionsSimple.customAudio;
+		this.on.checked = customAudio.on;
+		this.linkInput = this.main.createChild("input", {
+			class: "main b-all",
+			placeholder: "Audio URL",	
+			value: customAudio.link || "",
+			events: {
+				change: () => this.onValueChange()
+			}
+		});
+	}
+
+	get value() {
+		let value = this.linkInput.value.trim();
+		return {
+			on: this.on.checked,
+			link: value,
+		}
+	}
+	get key() {
+		return "customAudio";
 	}
 }
 
@@ -497,6 +554,8 @@ class ActionsPanel extends SvgPlus {
 				this.main.createChild(SpeakAction, {},  action, editor),
 				// this.main.createChild(SimpleAction, {},  action, editor, "Open Word Finder", "openWordFinder", "If enabled, will open the word finder when pressed."),
 				this.main.createChild(SimpleAction, {},  action, editor, "Hold Page", "holdPage", "Keeps the current or loaded board open after the button is selected."),
+				this.main.createChild(OpenYouTubeAction, {}, action, editor),
+				this.main.createChild(CustomAudioAction, {}, action, editor)
 			];
 
 			actions.map(a => {
