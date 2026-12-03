@@ -32,7 +32,6 @@ const SOURCE_DOC = `
                 player = new YT.Player('player', {
                     height: '390',
                     width: '640',
-                    videoId: '$(VIDEO_ID)',
                     playerVars: {
                         'playsinline': 1
                     },
@@ -40,17 +39,22 @@ const SOURCE_DOC = `
                         onReady: () => send({ type: 'ready' }),
                         onStateChange: e => send({ type: 'state', data: e.data }),
                         onError: e => send({ type: 'error', data: e.data }),
-                    }
+                    },
+                    $(VIDEO_ID)
                 });
             }
             window.addEventListener('message', ({ data, source }) => {
                 if (source === parent && data?.__yt) {
                     let result = null;
                     let error = null;
-                    try { 
-                        result = player[data.method](...data.args); 
-                    } catch (e) { 
-                        error = String(e); 
+                    try {
+                        result = player[data.method](...data.args);
+                        // Many YT methods return the player itself (for chaining),
+                        // which holds DOM refs and can't be posted. Drop anything uncloneable.
+                        if (result === player) result = null;
+                        else try { structuredClone(result); } catch { result = null; }
+                    } catch (e) {
+                        error = String(e);
                     }
                     send({ type: 'result', id: data.id, result, error });
                 }
@@ -72,9 +76,20 @@ class YouTubePlayerBASE extends SvgPlus {
 
     constructor(videoID) {
         super("youtube-player");
+        this.styles = {
+             display: "block"
+        }
+        videoID = YouTubePlayerBASE.getVideoId(videoID)
+        const videoKV = videoID ? `videoId: "${videoID}"` : "";
         this.#frame = this.createChild("iframe", {
-            srcdoc: SOURCE_DOC.replace("$(VIDEO_ID)", videoID).replace("\n", "")
-        })
+            srcdoc: SOURCE_DOC.replace("$(VIDEO_ID)", videoKV).replace("\n", ""),
+            styles: {
+                width: "100%",
+                height: "100%",
+                border: "none",
+                outline: "none"
+            }
+        });
         this.onconnect();
     }
 
@@ -90,7 +105,10 @@ class YouTubePlayerBASE extends SvgPlus {
                 } break;
 
                 case "result": {
-                    const [resolve, reject] = this.#pendingResults.get(data.id);
+                    const pending = this.#pendingResults.get(data.id);
+                    if (!pending) break;
+                    this.#pendingResults.delete(data.id);
+                    const [resolve, reject] = pending;
                     if (data.error) reject(data.error);
                     else resolve(data.result);
                 } break;
@@ -128,9 +146,25 @@ class YouTubePlayerBASE extends SvgPlus {
     };
 
 
-    // async setVideo(id) {
-    //     this.call('cueVideoById', id)
-    // }
+    /**
+    * Extracts the 11-character video ID from a YouTube URL
+    * (watch?v=, youtu.be/, /embed/, /shorts/, /live/, /v/) or a bare ID.
+    * @param {string} url
+    * @returns {string|null}
+    */
+    static getVideoId(url){
+        if (/^[\w-]{11}$/.test(url)) return url;
+        try {
+            const u = new URL(url);
+            if (u.hostname.endsWith("youtu.be")) return u.pathname.slice(1, 12) || null;
+            const v = u.searchParams.get("v");
+            if (v) return v;
+            const m = u.pathname.match(/\/(?:embed|shorts|live|v)\/([\w-]{11})/);
+            return m ? m[1] : null;
+        } catch {
+            return null;
+        }
+    }
 }
 
 

@@ -1,18 +1,31 @@
 import { AACBoard, AACGrid } from "../../AACWebComponent/aac.js";
 import { OBBoard } from "../../OpenBoard/openboard.js";
+import { SvgPlus } from "../../SvgPlus/4.js";
 import { ShadowElement } from "../../SvgPlus/shadow-element.js";
+import { AccessEvent } from "../Access/access-buttons.js";
 import { GridLayout } from "../GridLayout/grid-icons.js";
 import { YouTubePlayer } from "./youtube.js";
 
-class AACYouTubePlayer extends GridLayout {
+
+
+class AACYouTubePlayer extends SvgPlus {
     #lastState = 0;
 
-    constructor(r, c) {
-        super(4,5);
-        this.player = this.add(new YouTubePlayer("ZfkpiIZd9to"), [0,2], [0,4]);
-        this.player.events = {
-            state: this.onStateChanged.bind(this)
+    constructor(id) {
+        super("aac-youtube-player");
+        this.grid = this.createChild(GridLayout, {}, 4, 5)
+        this.player = this.grid.add(new YouTubePlayer(id), [0,2], [0,4]);
+        this.player.props = {
+            styles: {
+                "border": "calc(var(--grid-icon-border) / 2) solid #0000",
+                "border-radius": "calc(var(--grid-icon-border-radius) + var(--grid-icon-border) / 2)",
+                "overflow": "hidden"
+            },
+            events: {
+                state: this.onStateChanged.bind(this)
+            }
         }
+        
         const b = {};
         [
             b.close,
@@ -20,8 +33,10 @@ class AACYouTubePlayer extends GridLayout {
             b.toggle,
             b.skip,
             b.speaker
-        ] = this.addGridIcons([
-            {label: "close", symbol: "close", colorTheme: "action"},
+        ] = this.grid.addGridIcons([
+            {label: "close", symbol: "close", colorTheme: "action", events: {
+                "access-click": (e) => this.close(e)
+            }},
             {symbol: "rewind", colorTheme: "action", events: {
                 "access-click": (e) => this.shift(-10)
             }},
@@ -36,6 +51,12 @@ class AACYouTubePlayer extends GridLayout {
             }},
         ], 3, 0)
         this.buttons = b;
+
+    }
+
+    close(e) {
+        this.player.stopVideo();
+        this.dispatchEvent(new AccessEvent("close", e))
     }
 
     async shift(delta) {
@@ -73,17 +94,29 @@ class AACYouTubePlayer extends GridLayout {
         this.buttons.toggle.symbol = state == 1 ? "pause" : "play";
         this.#lastState = state;
     }
-}
 
-class Wrap extends ShadowElement {
-    constructor(el) {
-        super(el, "div")
-        this.root.createChild(AACYouTubePlayer);
-    }
-
-    static get usedStyleSheets() {
-        return [...AACBoard.usedStyleSheets, import.meta.resolve("./style.css")]
+    async loadVideo(url) {
+        const id = YouTubePlayer.getVideoId(url);
+        if (!id) throw new Error(`Not a YouTube URL: ${url}`);
+        await this.player.loadVideoById(id, 0);
     }
 }
 
-document.body.appendChild(new Wrap("aac-youtube-player"))
+export {AACYouTubePlayer}
+
+
+
+// class Wrap extends ShadowElement {
+//     constructor(el) {
+//         super(el, "div")
+//         this.root.styles = {height: "100%"}
+//         this.youtube = this.root.createChild(AACYouTubePlayer);
+//     }
+
+//     static get usedStyleSheets() {
+//         return [...AACBoard.usedStyleSheets, import.meta.resolve("./style.css")]
+//     }
+// }
+// const el=new Wrap("aac-youtube-player");
+// el.youtube.loadURL("https://www.youtube.com/shorts/Y1-ef3C54wY");
+// document.body.appendChild(el)

@@ -115,6 +115,15 @@ grid-layout[scale-font] {
     flex-direction: row !important;
 }
 
+.grid-icon[label-at-bottom = "left"] .symbol,
+.grid-icon[label-at-bottom = "right"] .symbol {
+    --content-height: calc(var(--height) - 2 * var(--_cpad-top));
+    width: min(50%, calc(var(--content-height) * var(--symbol-aspect-ration, 1)))
+}
+.grid-icon[label-at-bottom = "left"] .display-value,
+.grid-icon[label-at-bottom = "right"] .display-value {
+    width: unset;
+}
 /* Grid icon images and symbols */
 
 

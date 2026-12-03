@@ -7,12 +7,22 @@ import { Color } from "../Utilities/color.js";
 import { Debugger, delay } from "../Utilities/shared.js";
 import { AccessEvent } from "../Utilities/Access/access-buttons.js";
 import { loadUtterances, speak } from "../Firebase/text2speech.js";
+import { AACYouTubePlayer } from "../Utilities/YoutubePlayer/aac-player.js";
 
 const debug = new Debugger(
     "AACBoard",
     "background: #b43113; color: white; padding: 5px; border-radius: 5px;"
 );
 
+const SOUND_CACHE = { }
+function loadSound(url) {
+    SOUND_CACHE[url] = new Audio(url);
+    SOUND_CACHE[url].load();
+}
+function playSound(url) {
+    if (!(url in SOUND_CACHE)) loadSound(url);
+    SOUND_CACHE[url].play();
+}
 
 class AACClick extends AccessEvent {
     /** @type {OBButton} */
@@ -79,13 +89,18 @@ class AACButton extends GridIcon {
         const cardType = button.card_type || (button.load_board ? "folder" : "plain")
         super({
             displayValue: button.label,
-            symbol: symbol,
+            symbol,
             type: cardType,
             colorTheme: "white",
             events: {
                 "access-click": (e) => this.dispatchEvent(new AACClick(e, button, this))
             },
         }, group);
+
+        if (image) {
+            let aspectRatio = (image.width || 1) / (image.height || 1);
+            this.styles = {"--symbol-aspect-ratio": aspectRatio};
+        }
 
 
         let fontSize = button.font_size || "medium";
@@ -100,10 +115,18 @@ class AACButton extends GridIcon {
             this.setAttribute("label-at-bottom", button.label_at_bottom)
         }
 
+        // Load custom sounds if any
+        for (let action of button.allActions) {
+            if (action.mode === "custom_audio" && action.value) {
+                loadSound(action.value[0])
+            }
+        }
+
         this.styles = Object.fromEntries(
             Object.entries(button.colorTheme)
                 .map(([k, v]) => [`--${k}`, v])
         );
+
         this.#button = button;
     }
 
@@ -258,6 +281,21 @@ class AACBoard extends ShadowElement {
             events: {"access-click": (e) => this.#ACTION_SET.speak.call(this, e)}
         }, "access-button", "plain", "textarea");
         this.#textArea = this.#textAreaCard.content.createChild(AccessTextarea, {});
+
+        this.youtubePlayer = this.createChild(AACYouTubePlayer, {
+            events: {
+                "close": (e) => {
+                    this.youtubePlayer.toggleAttribute("open", false)
+                    e.waitFor(delay(500))
+                }
+            }
+        });
+    }
+
+
+    openYouTube(id) {
+        this.youtubePlayer.loadVideo(id);
+        this.youtubePlayer.toggleAttribute("open", true)
     }
 
     /**
@@ -529,6 +567,16 @@ class AACBoard extends ShadowElement {
             for (let utterance of utterances) {
                 speak(utterance);
             }
+        },
+
+        open_youtube(e, value) {
+            if (value) {
+                this.openYouTube(value[0])
+            }
+        },
+
+        custom_audio(e,value) {
+            playSound(value[0])
         },
 
         speak_last_word(e) {
