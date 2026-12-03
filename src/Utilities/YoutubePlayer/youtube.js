@@ -165,6 +165,16 @@ class YouTubePlayerBASE extends SvgPlus {
             return null;
         }
     }
+
+    static getVideoStartTime(url) {
+        let startTime = 0;
+        try {
+            const u = new URL(url);
+            startTime = Number(u.searchParams.get("t"));
+            startTime = Number.isNaN(startTime) ? 0 : startTime;
+        } catch {}
+        return startTime;
+    }
 }
 
 
