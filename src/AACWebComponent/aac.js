@@ -14,14 +14,34 @@ const debug = new Debugger(
     "background: #b43113; color: white; padding: 5px; border-radius: 5px;"
 );
 
+/** @type {Set<HTMLAudioElement>} */
+const SOUNDS_PLAYING = new Set()
+
+/** @type {Object<string, HTMLAudioElement>} */
 const SOUND_CACHE = { }
 function loadSound(url) {
-    SOUND_CACHE[url] = new Audio(url);
-    SOUND_CACHE[url].load();
+    const audio =  new Audio(url);
+    audio.loop = false;
+    audio.load();
+    SOUND_CACHE[url] = audio;
 }
-function playSound(url) {
+async function playSound(url) {
     if (!(url in SOUND_CACHE)) loadSound(url);
-    SOUND_CACHE[url].play();
+    const audio = SOUND_CACHE[url];
+    SOUNDS_PLAYING.add(audio);
+
+    audio.currentTime = 0;
+    await new Promise(r => {
+        audio.addEventListener("ended", r, {once: true})
+        audio.play()
+    })
+
+    SOUNDS_PLAYING.delete(audio);
+}
+function stopPlayingSounds() {
+    for (let audio of SOUNDS_PLAYING) {
+        audio.currentTime = audio.duration;
+    }
 }
 
 class AACClick extends AccessEvent {
@@ -214,6 +234,8 @@ class AACBoard extends ShadowElement {
     #renderedBoardID = null;
     #boardCache = {};
 
+    #openYouTubeLink = null;
+
 
     /** @type {GridLayout} */
     #rootGrid = null;
@@ -285,17 +307,24 @@ class AACBoard extends ShadowElement {
         this.youtubePlayer = this.createChild(AACYouTubePlayer, {
             events: {
                 "close": (e) => {
-                    this.youtubePlayer.toggleAttribute("open", false)
-                    e.waitFor(delay(500))
+                    e.waitFor(this.closeYouTube())
+                    this.#onStateChange(e, "videoPlayer")
                 }
             }
         });
     }
 
+    async closeYouTube() {
+        this.#openYouTubeLink = null;
+        this.youtubePlayer.toggleAttribute("open", false)
+        await delay(500)
+    }
 
-    openYouTube(id) {
+    async openYouTube(id) {
+        this.#openYouTubeLink = id;
         this.youtubePlayer.loadVideo(id);
         this.youtubePlayer.toggleAttribute("open", true)
+        await delay(500);
     }
 
     /**
@@ -331,6 +360,7 @@ class AACBoard extends ShadowElement {
     async #onButtonClick(e) {
         const {element, button} = e;
         const {load_board, allActions} = button;
+        stopPlayingSounds();
         debug.logStart("button click", button.id, button)
         let gotoProm = null;
         if (load_board) {
@@ -571,12 +601,13 @@ class AACBoard extends ShadowElement {
 
         open_youtube(e, value) {
             if (value) {
-                this.openYouTube(value[0])
+                e.waitFor(this.openYouTube(value[0]))
+                this.#onStateChange(e, "videoPlayer")
             }
         },
 
         custom_audio(e,value) {
-            playSound(value[0])
+            if (value) playSound(value[0])
         },
 
         speak_last_word(e) {
@@ -613,7 +644,8 @@ class AACBoard extends ShadowElement {
             text: this.#textArea.value,
             history: [...this.#history],
             holdBoard: this.#holdBoard,
-            caretPosition: this.#textArea.caretPosition || 0
+            caretPosition: this.#textArea.caretPosition || 0,
+            videoPlayer: this.#openYouTubeLink
         }
     }
 
@@ -630,6 +662,11 @@ class AACBoard extends ShadowElement {
         }
         if (state.caretPosition !== undefined) {
             this.#textArea.caretPosition = state.caretPosition;
+        }
+        if (state.videoPlayer) {
+            this.openYouTube(id);
+        } else {
+            this.closeYouTube();
         }
     }
 
