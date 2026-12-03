@@ -6,7 +6,8 @@ const FEATURED_BOARDS = [
             // "JLYix9KezJaosLusUhkl",
             "GPomuZcnGmpn7hNuX2S6",
             "bO8yY3GEkU8o3g0rkcTv",
-            "InZgWP9sywxFUwOJO0TQ"
+            "InZgWP9sywxFUwOJO0TQ",
+            "l5IMHAl4OKdXfxr5J7zn"
         ]
     },
     {
