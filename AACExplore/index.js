@@ -140,8 +140,8 @@ class BoardGridIcon extends GridIcon {
 
 class FixedGridLayout extends GridLayout {
     fixedBR = 15;
-    computeIconBorderRadiusAndWidth() {
-        let old = super.computeIconBorderRadiusAndWidth();
+    getBorderStyle() {
+        let old = super.getBorderStyle();
         old[0] = this.fixedBR;
         return old;
     }
@@ -324,8 +324,8 @@ class AACExplore extends ShadowElement {
 
        
         class GI extends GridIcon {
-            getCardBorderRadiusAndWidth() {
-                let old = super.getCardBorderRadiusAndWidth();
+            getBorderStyle(w, h) {
+                let old = super.getBorderStyle(w, h);
                 old[0] = BR - old[1] * 0.5 - SP;
                 return old;
             }

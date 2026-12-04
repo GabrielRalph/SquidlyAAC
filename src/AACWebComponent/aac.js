@@ -262,8 +262,8 @@ class AACBoard extends ShadowElement {
             events: {"aac-click":  this.#onButtonClick.bind(this)},
         }, 2, 1);
 
-        // Override the computeIconBorderRadiusAndWidth method for the root grid.
-        rg.computeIconBorderRadiusAndWidth = () => {
+        // Override the getBorderStyle method for the root grid.
+        rg.getBorderStyle = () => {
             let rows = Math.max(rg.desiredRows || rg.size[0], rg.minRowsForBorderRadius)
             let desiredBR = (rg.clientHeight / rows) * rg.borderRadiusToCellHeightRatio;
             let width = rg.clientWidth;
