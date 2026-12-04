@@ -170,6 +170,10 @@ grid-layout[scale-font] {
     opacity: 0;
 }
 
+.grid-icon .symbol:empty {
+    display: none;
+}
+
 /* Grid icon display values */
 
 .grid-icon .content .display-value:empty {
