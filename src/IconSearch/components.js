@@ -1,5 +1,5 @@
-import "../Utilities/bg-img.js"
-import { SvgPlus } from "../SvgPlus/4.js";
+import "../Utils/BGImage/bg-img.js"
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
 import { SSymbol } from "../Firebase/symbols.js";
 
 class CheckBox extends SvgPlus {

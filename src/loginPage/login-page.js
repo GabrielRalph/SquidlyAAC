@@ -12,10 +12,10 @@ import {
     getAdditionalUserInfo,
 } from "../Firebase/firebase.js";
 import { InputPlus } from "./input-plus.js";
-import { SvgPlus} from "../SvgPlus/4.js";
-import { ShadowElement } from "../SvgPlus/shadow-element.js";
-import { Debugger } from "../Utilities/shared.js";
-import { Icon } from "../Utilities/icons.js";
+import { SvgPlus} from "../Utils/SvgPlus/4.js";
+import { ShadowElement } from "../Utils/SvgPlus/shadow-element.js";
+import { Debugger } from "../Utils/debugger.js";
+import { Icon } from "../Utils/Icons/icons.js";
 
 const DEBUG = new Debugger("login-page", "color: white; background: rgb(203, 14, 89); padding: 5px; border-radius: 5px;");
 

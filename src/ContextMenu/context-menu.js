@@ -1,4 +1,4 @@
-import { SvgPlus } from "../SvgPlus/4.js";
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
 /**
  * @typedef {Object} ContextMenuItem
  * @property {string} label - The text to display for the menu item.

@@ -1,6 +1,6 @@
 
 import * as FB from "./firebase.js";
-import { OBImage } from "../OpenBoard/openboard.js";
+import { OBImage } from "../Utils/OpenBoard/openboard.js";
 
 class SOBImageIcon extends OBImage {
     public = false;

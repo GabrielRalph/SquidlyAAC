@@ -9,7 +9,7 @@ import {
     uploadImage,
     SOBImageIcon 
 } from "../Firebase/images.js";
-import { SvgPlus } from "../SvgPlus/4.js";
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
 
 const MAX_FILE_SIZE = 256 * 1024 ** 2;
 const STATUS_TEXT = {

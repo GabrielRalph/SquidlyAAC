@@ -1,4 +1,4 @@
-import {  OBBoard, OBButton, OBImage } from "./openboard.js";
+import {  OBBoard, OBButton, OBImage } from "../Utils/OpenBoard/openboard.js";
 
 const MAX_ROWS = 16;
 const MAX_COLUMNS = 20;

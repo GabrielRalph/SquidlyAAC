@@ -1,13 +1,13 @@
-import { OBBoard, OBButton, OBImage } from "../OpenBoard/openboard.js";
-import { GridCard, GridIcon, GridLayout } from "../Utilities/GridLayout/grid-icons.js";
-import { ShadowElement } from "../SvgPlus/shadow-element.js"
-import { AccessTextarea } from "../Utilities/Textarea/textarea.js";
-import { Color } from "../Utilities/color.js";
+import { OBBoard, OBButton, OBImage } from "../Utils/OpenBoard/openboard.js";
+import { GridCard, GridIcon, GridLayout } from "../Utils/GridLayout/grid-icons.js";
+import { ShadowElement } from "../Utils/SvgPlus/shadow-element.js"
+import { AccessTextarea } from "../Utils/Textarea/textarea.js";
 
-import { Debugger, delay } from "../Utilities/shared.js";
-import { AccessEvent } from "../Utilities/Access/access-buttons.js";
+import { Debugger } from "../Utils/debugger.js";
+import { delay } from "../Utils/shared.js";
+import { AccessEvent } from "../Utils/access-buttons.js";
 import { loadUtterances, speak } from "../Firebase/text2speech.js";
-import { AACYouTubePlayer } from "../Utilities/YoutubePlayer/aac-player.js";
+import { AACYouTubePlayer } from "../Utils/YoutubePlayer/aac-player.js";
 
 const debug = new Debugger(
     "AACBoard",

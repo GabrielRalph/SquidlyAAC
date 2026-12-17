@@ -14,10 +14,10 @@ import {
     onFilterChange, 
 } from "../Firebase/symbols.js";
 
-import { SvgPlus } from "../SvgPlus/4.js";
-import { ShadowElement } from "../SvgPlus/shadow-element.js";
-import { Icon } from "../Utilities/icons.js";
-import { RoundedTabs } from "../Utilities/RoundedTabs/rounded-tabs.js";
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
+import { ShadowElement } from "../Utils/SvgPlus/shadow-element.js";
+import { Icon } from "../Utils/Icons/icons.js";
+import { RoundedTabs } from "../Utils/RoundedTabs/rounded-tabs.js";
 import { CheckBox, SymbolDisplay, OptionSlider, SelectionToggle } from "./components.js";
 import { Uploader } from "./symbol-upload.js";
 
@@ -467,7 +467,7 @@ class SymbolFinder extends ShadowElement {
             ...RoundedTabs.usedStyleSheets,
             import.meta.resolve("./symbol.css"),
             import.meta.resolve("../../Assets/Icons/icons.css"),
-            import.meta.resolve("../Utilities/bg-img.css"),
+            import.meta.resolve("../Utils/BGImage/bg-img.css"),
         ]
     }
 }

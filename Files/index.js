@@ -1,10 +1,10 @@
 import { OBFinder } from "../src/FileTree/OBFinder.js";
-import { ShadowElement } from "../src/SvgPlus/shadow-element.js";
+import { ShadowElement } from "../src/Utils/SvgPlus/shadow-element.js";
 import { initialise, addAuthChangeListener, signOut } from "../src/Firebase/firebase.js";
 import { LoginPage } from "../src/loginPage/login-page.js";
-import { openEditor } from "../src/Utilities/shared.js";
-import { setActiveKeyBindingSet } from "../src/Utilities/keybindings.js";
-import { Icon } from "../src/Utilities/icons.js";
+import { openEditor } from "../src/shared.js";
+import { setActiveKeyBindingSet } from "../src/Utils/keybindings.js";
+import { Icon } from "../src/Utils/Icons/icons.js";
 import { OBFileSystem } from "../src/FileTree/OBFileSystem.js";
 
 

@@ -1,5 +1,5 @@
-import { SvgPlus } from "../SvgPlus/4.js";
-import { Icon } from "../Utilities/icons.js";
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
+import { Icon } from "../Utils/Icons/icons.js";
 
 
 class InputProxy extends SvgPlus {

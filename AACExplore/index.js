@@ -1,13 +1,14 @@
 import { Path } from "../src/FileTree/FileSystem/Path.js";
 import { BoardMetadata, getBoardMetadata, watchMyFavouriteBoards, watchPublicBoards } from "../src/Firebase/boards.js";
 import { addAuthChangeListener, initialise } from "../src/Firebase/firebase.js";
-import { SvgPlus } from "../src/SvgPlus/4.js";
-import { ShadowElement } from "../src/SvgPlus/shadow-element.js";
-import { Vector } from "../src/SvgPlus/vector.js";
-import { GridCard, GridIcon, GridLayout } from "../src/Utilities/GridLayout/grid-icons.js";
-import { RoundedTabs } from "../src/Utilities/RoundedTabs/rounded-tabs.js";
-import { roundedPolygon } from "../src/Utilities/shared.js";
-import { AccessTextarea } from "../src/Utilities/Textarea/textarea.js";
+import { SvgPlus } from "../src/Utils/SvgPlus/4.js";
+import { ShadowElement } from "../src/Utils/SvgPlus/shadow-element.js";
+import { Vector } from "../src/Utils/SvgPlus/vector.js";
+import { GridCard, GridIcon, GridLayout } from "../src/Utils/GridLayout/grid-icons.js";
+import "../src/Utils/access-buttons.js";
+import { RoundedTabs } from "../src/Utils/RoundedTabs/rounded-tabs.js";
+import { roundedPolygon } from "../src/Utils/RoundedTabs/rounded-tabs.js";
+import { AccessTextarea } from "../src/Utils/Textarea/textarea.js";
 
 initialise();
 

@@ -1,1 +1,1 @@
-import { Vector } from "../src/SvgPlus/vector.js";
+import { Vector } from "../src/Utils/SvgPlus/vector.js";

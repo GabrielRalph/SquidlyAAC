@@ -1,6 +1,6 @@
-import { SvgPlus } from "../src/SvgPlus/4.js";
-import { ShadowElement } from "../src/SvgPlus/shadow-element.js";
-import { Icon } from "../src/Utilities/icons.js";
+import { SvgPlus } from "../src/Utils/SvgPlus/4.js";
+import { ShadowElement } from "../src/Utils/SvgPlus/shadow-element.js";
+import { Icon } from "../src/Utils/Icons/icons.js";
 
 const NOTICE_TEXT = `
 Squidly AAC is a browser-based augmentative and alternative communication resource 

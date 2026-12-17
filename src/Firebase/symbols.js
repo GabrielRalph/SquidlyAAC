@@ -1,8 +1,8 @@
 
 import * as FB from "./firebase.js";
-import { OBImage } from "../OpenBoard/openboard.js";
-import { Debugger } from "../Utilities/shared.js";
-import { DataClass } from "../OpenBoard/dataclass.js";
+import { OBImage } from "../Utils/OpenBoard/openboard.js";
+import { Debugger } from "../Utils/debugger.js";
+import { DataClass } from "../Utils/dataclass.js";
 const { getCountFromServer, collection, query, where, and, or, onSnapshot, getDocs, doc, updateDoc, limit} = FB.FStore;
 const symbolCollection = () => collection("symbols");
 

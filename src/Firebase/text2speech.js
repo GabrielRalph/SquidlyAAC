@@ -1,4 +1,5 @@
-import { Debugger, PromiseChain } from "../Utilities/shared.js";
+import { PromiseChain } from "../Utils/promise-chain.js";
+import { Debugger } from "../Utils/debugger.js";
 import * as FB from "./firebase.js";
 
 /**

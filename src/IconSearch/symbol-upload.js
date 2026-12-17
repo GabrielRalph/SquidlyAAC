@@ -1,5 +1,5 @@
 import { addRecentSymbol, SSymbol, uploadSymbol } from "../Firebase/symbols.js";
-import { SvgPlus } from "../SvgPlus/4.js";
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
 import { CheckBox } from "./components.js";
 
 

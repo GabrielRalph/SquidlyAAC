@@ -1,13 +1,13 @@
 import { AACBoard, AACGrid } from "../AACWebComponent/aac.js";
-import { SvgPlus } from "../SvgPlus/4.js";
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
 import { Path, PATH_SEPERATOR } from "./FileSystem/Path.js";
 import { FileSystemUI, FSColumn, FSFileIcon } from "./FileSystem/FileSystemUI.js";
-import { getBoard } from "../Firebase/boards.js";
-import { META_KEY, registerKeyBindings } from "../Utilities/keybindings.js";
-import { openEditor, openViewer } from "../Utilities/shared.js";
+import { getBoard, downloadOBZ } from "../Firebase/boards.js";
+import { META_KEY, registerKeyBindings } from "../Utils/keybindings.js";
+import { notification, openEditor, openViewer } from "../shared.js";
 import { OBFStats } from "./OBFileSystem.js";
 import { AACGridCanvas } from "../AACWebComponent/aac-canvas.js";
-import { Icon } from "../Utilities/icons.js";
+import { Icon } from "../Utils/Icons/icons.js";
 
 /**
  * @typedef {import("./OBFileSystem.js").OBFileSystem} OBFileSystem
@@ -234,17 +234,30 @@ class OBFileIcon extends FSFileIcon {
                         action: () => openViewer(fstat.boardID)
                     },
                     {
-                        label: "Export",
+                        label: "Export Image",
                         icon: "<i-bw print></i-bw>",
                         binding: META_KEY + "E",
                         action: () => root.downloadBoardImage(fstat)
+                    },
+                    {
+                        label: "Export OBZ",
+                        icon: "<i-bw file></i-bw>",
+                        action: async() => {
+                            notification("Downloading OBZ");
+                            const obz = await downloadOBZ(fstat.boardID, fstat.path.name);
+                        }
                     },
                     "seperator",
                     {
                         label: "Copy Board ID",
                         icon: "<i-bw copy></i-bw>",
-                        action: () => {
-                            navigator.clipboard.writeText(fstat.boardID);
+                        action: async () => {
+                            try {
+                                await navigator.clipboard.writeText(fstat.boardID);
+                                notification("Copied");
+                            } catch(e) {
+                                notification("Failed to copy");
+                            }
                         }
                     }
                     // {

@@ -6,8 +6,8 @@ import {
     BoardWatcher, 
     getBoardMetadata 
 } from "../src/Firebase/boards.js";
-import { ShadowElement } from "../src/SvgPlus/shadow-element.js";
-import { timerLogger } from "../src/Utilities/shared.js";
+import { ShadowElement } from "../src/Utils/SvgPlus/shadow-element.js";
+import { timerLogger } from "../src/shared.js";
 import { changeVoice } from "../src/Firebase/text2speech.js";
 
 (async () => {

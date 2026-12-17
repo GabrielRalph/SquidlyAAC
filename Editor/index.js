@@ -2,9 +2,9 @@ import * as FB from "../src/Firebase/firebase.js";
 import { OpenBoardEditor } from "../src/Editor/editor.js";
 import { addBoardToRecent, BoardWatcher, getUserInfo } from "../src/Firebase/boards.js";
 import { Path } from "../src/FileTree/FileSystem/Path.js";
-import { SvgPlus } from "../src/SvgPlus/4.js";
+import { SvgPlus } from "../src/Utils/SvgPlus/4.js";
 import { LoginPage } from "../src/loginPage/login-page.js";
-import { OBBoardEditable } from "../src/OpenBoard/openboard-editable.js";
+import { OBBoardEditable } from "../src/Editor/openboard-editable.js";
 
 FB.initialise();
 

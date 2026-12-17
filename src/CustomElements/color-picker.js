@@ -1,5 +1,5 @@
-import { SvgPlus, Vector } from "../SvgPlus/4.js";
-import { Color } from "./color.js";
+import { SvgPlus, Vector } from "../Utils/SvgPlus/4.js";
+import { Color } from "../Utils/color.js";
 
 const MY_COLORS = [
   "transparent","#ffffff","#000000","#db2121","#e04117","#e5830e","#f2c60f",

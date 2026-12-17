@@ -1,7 +1,7 @@
-import { ActionsSimple } from "../OpenBoard/openboard-editable.js";
-import { openEditor } from "../Utilities/shared.js";
-import { Icon } from "../Utilities/icons.js";
-import { SvgPlus } from "../SvgPlus/4.js";
+import { ActionsSimple } from "./openboard-editable.js";
+import { openEditor } from "../shared.js";
+import { Icon } from "../Utils/Icons/icons.js";
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
 
 class Checkbox extends SvgPlus {
 	#value = false;

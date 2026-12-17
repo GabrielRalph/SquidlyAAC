@@ -1,16 +1,16 @@
 import { AACBoard} from "../AACWebComponent/aac.js";
 import { AACEditorGrid, OBBoardEditable } from "./aac-editable.js";
-import { ColorPicker } from "../Utilities/color-picker.js";
+import { ColorPicker } from "../CustomElements/color-picker.js";
 import { FastFindSymbolList, SymbolFinder } from "../IconSearch/symbol-finder.js";
-import { OBBoard, OBButton, OBImage, OBLoadBoard } from "../OpenBoard/openboard.js";
+import { OBBoard, OBButton, OBImage, OBLoadBoard } from "../Utils/OpenBoard/openboard.js";
 import { ActionsPanel, NavigationPanel } from "./editor-actions.js";
-import { Icon } from "../Utilities/icons.js";
+import { Icon } from "../Utils/Icons/icons.js";
 import { BoardFinder } from "./editor-finder.js";
-import { META_KEY, registerKeyBindings, setActiveKeyBindingSet } from "../Utilities/keybindings.js";
+import { META_KEY, registerKeyBindings, setActiveKeyBindingSet } from "../Utils/keybindings.js";
 import { AACGridCanvas } from "../AACWebComponent/aac-canvas.js";
-import { openFiles, openNewEditor, openViewer } from "../Utilities/shared.js";
-import { SvgPlus } from "../SvgPlus/4.js";
-import { ShadowElement } from "../SvgPlus/shadow-element.js";
+import { openFiles, openNewEditor, openViewer } from "../shared.js";
+import { SvgPlus } from "../Utils/SvgPlus/4.js";
+import { ShadowElement } from "../Utils/SvgPlus/shadow-element.js";
 
 
 /*****************************************************************************
@@ -1982,7 +1982,7 @@ class OpenBoardEditor extends ShadowElement {
             import.meta.resolve("./styles.css"),
             import.meta.resolve("../IconSearch/image-search.css"),
             import.meta.resolve("../IconSearch/symbol.css"),
-            import.meta.resolve("../Utilities/bg-img.css"),
+            import.meta.resolve("../Utils/BGImage/bg-img.css"),
             import.meta.resolve("../../Assets/Icons/icons.css")
         ];
     }

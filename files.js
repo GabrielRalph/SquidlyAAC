@@ -1,7 +1,7 @@
 import { OBFinder } from "./src/FileTree/OBFinder.js";
-import { ShadowElement } from "./src/SvgPlus/shadow-element.js";
-import { openEditor } from "./src/Utilities/shared.js";
-import { Icon } from "./src/Utilities/icons.js";
+import { ShadowElement } from "./src/Utils/SvgPlus/shadow-element.js";
+import { openEditor } from "./src/shared.js";
+import { Icon } from "./src/Utils/Icons/icons.js";
 import { OBFileSystem } from "./src/FileTree/OBFileSystem.js";
 
 export class AACFinder extends ShadowElement {

@@ -1,10 +1,12 @@
 import * as FB from "./firebase.js";
-import { OBBoard, OBButton } from "../OpenBoard/openboard.js";
+import { OBBoard, OBButton } from "../Utils/OpenBoard/openboard.js";
 import { FirestoreFrame } from "./firestore-frame.js";
-import { OBBoardManager } from "../OpenBoard/openboard-manager.js";
-import { DataClass } from "../OpenBoard/dataclass.js";
-import { copy, Debugger, isEqual, timerLogger } from "../Utilities/shared.js";
+import { DataClass } from "../Utils/dataclass.js";
+import { timerLogger } from "../shared.js";
+import { Debugger } from "../Utils/debugger.js";
+import { copy, isEqual } from "../Utils/shared.js";
 import { Path } from "../FileTree/FileSystem/Path.js";
+import { createOBZ } from "../Utils/OpenBoard/obz-export.js";
 const {FStore: {where}} = FB;
 
 
@@ -965,6 +967,12 @@ class BoardSetWatcher {
     async load(bool = false) {
         await this.getBoard(this.#rootID, bool);
     }
+
+
+    async getOBZ(loadAll) {
+        if(loadAll) await this.forceFullLoad();
+        return await createOBZ(Object.values(this.#boards), this.#rootID)
+    }
 }
 
 
@@ -1043,6 +1051,25 @@ async function watchPublicBoards(callback) {
 }
 
 
+async function downloadOBZ(rootID, filename) {
+    const boardSet = new BoardSetWatcher(rootID);
+    await boardSet.load(true);
+    const obz = await boardSet.getOBZ(true);
+    boardSet.destroy();
+
+    if (filename) {
+        console.log("saving OBZ as", filename)
+        const blob = new Blob([obz]);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename + ".obz";
+        a.click();
+    }
+
+
+    return obz;
+}
+
 
 export { 
     BoardMetadata,
@@ -1052,6 +1079,8 @@ export {
 
     BoardWatcher, 
     BoardSetWatcher,
+
+    downloadOBZ,
 
     watchMyFavouriteBoards,
     watchPublicBoards,

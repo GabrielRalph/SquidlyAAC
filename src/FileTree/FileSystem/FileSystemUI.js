@@ -1,4 +1,4 @@
-import { SvgPlus } from "../../SvgPlus/4.js"
+import { SvgPlus } from "../../Utils/SvgPlus/4.js"
 import { ContextMenu } from "../../ContextMenu/context-menu.js";
 import { Path, PATH_SEPERATOR } from "./Path.js";
 

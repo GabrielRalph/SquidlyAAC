@@ -1,6 +1,6 @@
 import { AACButton, AACClick, AACGrid } from "../AACWebComponent/aac.js";
-import { OBBoard } from "../OpenBoard/openboard.js";
-import { OBBoardEditable } from "../OpenBoard/openboard-editable.js";
+import { OBBoard } from "../Utils/OpenBoard/openboard.js";
+import { OBBoardEditable } from "./openboard-editable.js";
 
 /**
  * Editor AAC Variations

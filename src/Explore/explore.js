@@ -9,11 +9,11 @@ import {
     watchPublicBoards
 } from "../Firebase/boards.js";
 import { addAuthChangeListener, getUser } from "../Firebase/firebase.js";
-import { getViewerURL, openEditor, openViewer } from "../Utilities/shared.js";
-import { SvgPlus, Vector } from "../SvgPlus/4.js";
-import { Icon } from "../Utilities/icons.js";
-import { Radio } from "../Utilities/radio.js";
-import "../Utilities/bg-img.js";
+import { getViewerURL, openEditor, openViewer } from "../shared.js";
+import { SvgPlus, Vector } from "../Utils/SvgPlus/4.js";
+import { Icon } from "../Utils/Icons/icons.js";
+import { Radio } from "../CustomElements/radio.js";
+import "../Utils/BGImage/bg-img.js";
 import FEATURED_BOARDS from "./FEATURED.js";
 
 const ALL_FEATURED_BOARDS = new Set(FEATURED_BOARDS.flatMap(set => set.boards));
