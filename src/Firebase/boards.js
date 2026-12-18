@@ -6,7 +6,7 @@ import { timerLogger } from "../shared.js";
 import { Debugger } from "../Utils/debugger.js";
 import { copy, isEqual } from "../Utils/shared.js";
 import { Path } from "../FileTree/FileSystem/Path.js";
-import { createOBZ } from "../Utils/OpenBoard/obz-export.js";
+import { createOBZ, parseOBZ } from "../Utils/OpenBoard/obz-export.js";
 const {FStore: {where}} = FB;
 
 
@@ -1071,6 +1071,71 @@ async function downloadOBZ(rootID, filename) {
 }
 
 
+async function pickOBZ() {
+    const input = document.createElement("input")
+    input.type = "file"
+    input.accept = ".obz"
+    return new Promise(resolve => {
+        input.onchange = async () => {
+            const file = input.files[0]
+            if (file) {
+                resolve(file)
+            } else {
+                resolve(null)
+            }
+        }
+        input.click();
+    });
+}
+
+
+async function getBuffer(file) {
+    const reader = new FileReader()
+    reader.readAsArrayBuffer(file)
+    return new Promise((res) => reader.onload = () => res(reader.result))
+}
+
+
+async function uploadOBZToFiles(pathRoot, obz, status) {
+    let onUpdate = status instanceof Function ? status : console.log;
+    let rootID = null;
+    try {
+        if (obz == null) {
+            obz = await pickOBZ()
+        }
+
+        onUpdate("<b>OBZ Upload:</b> Parsing")
+
+        // Client side parse to check validity
+        parseOBZ(await getBuffer(obz))
+
+        const fileName = crypto.randomUUID() + ".obz"
+        onUpdate("<b>OBZ Upload:</b> Uploading 0%")
+
+        await FB.uploadFileToCloud(obz, `obz-uploads/${FB.getUID()}/${fileName}`, (s) => {
+            onUpdate(`<b>OBZ Upload:</b> Uploading ${((s.bytesTransferred / s.totalBytes) * 100).toFixed(0)}%`)
+        }, undefined, false);
+
+
+        onUpdate("<b>OBZ Upload:</b> Moving to files")
+        const res = await FB.callFunction("OBBoards-uploadOBZ", { fileName, pathRoot }, "australia-southeast1");
+
+        if (res.data.errors.length) {
+            onUpdate(`<b>OBZ Upload:</b>An error occurred uploading the OBZ <br><b>${res.data.errors[0]}</b>`, "error")
+        } else {
+            onUpdate("<b>OBZ Upload:</b> Uploaded successfully", "success")
+            rootID = res.data.rootID;
+        }
+    } catch(e) {
+        onUpdate(`<b>OBZ Upload:</b> An error occurred parsing the OBZ <br><b>${e.message}</b>`, "error")
+    }
+
+    return rootID;
+}
+
+
+
+
 export { 
     BoardMetadata,
 
@@ -1088,4 +1153,7 @@ export {
     addBoardToRecent,
     getRecentBoards,
     getUserInfo,
+
+    uploadOBZToFiles,
+    pickOBZ
 };

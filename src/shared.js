@@ -1,5 +1,6 @@
 
 import { Debugger } from "./Utils/debugger.js";
+import { notify } from "./Utils/Notifications/notifications.js";
 
 const POPUP_CACHE = {};
 
@@ -91,15 +92,11 @@ function openProfile() {
     openCachedPopup("user-profile", "https://squidly.com.au/Console/#profile-panel");
 }
 
-function notification(msg, type) {
-    console.log(msg, type);
-}
-
 const timerLogger = new Debugger("T", "background: #1a73e8; color: white; padding: 5px; border-radius: 5px;");
 export { 
     getViewerURL, 
     openWindow, openEditor, openViewer, openDraftPreview, openFiles, openNewEditor,
     openProfile,
     timerLogger,
-    notification,
+    notify,
 };

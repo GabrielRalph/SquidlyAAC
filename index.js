@@ -11,6 +11,7 @@ import { Radio } from "./src/CustomElements/radio.js";
 import "./src/Utils/BGImage/bg-img.js";
 import { getUserInfo } from "./src/Firebase/boards.js";
 import { AttributionPage } from "./Attribution/index.js";
+import { NotificationsList } from "./src/Utils/Notifications/notifications.js";
 
 initialise();
 
@@ -178,6 +179,8 @@ class AACHomePage extends ShadowElement {
         } else {
             this.viewMode = mode || "explore";
         }
+
+        this.createChild(NotificationsList).onconnected();
     }
 
 
@@ -237,7 +240,8 @@ class AACHomePage extends ShadowElement {
         return [
             import.meta.resolve("./style.css"),
             import.meta.resolve("./Assets/Icons/icons.css"),
-            ...ExplorePage.usedStyleSheets
+            ...ExplorePage.usedStyleSheets,
+            ...NotificationsList.usedStyleSheets
         ]
     }
 }

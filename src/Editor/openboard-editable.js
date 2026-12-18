@@ -470,10 +470,6 @@ class OBButtonEditable extends OBButton {
  * @extends OBBoard<OBButtonEditable>
  */
 class OBBoardEditable extends OBBoard {
-    static buttons_parser(buttons) {
-        return buttons.map(button => OBButtonEditable.make(button));
-    }
-
     /**
      * @param {string[]} buttonIDs
      * @returns {OBButtonEditable[]}
@@ -786,14 +782,9 @@ class OBBoardEditable extends OBBoard {
         this.removeUnusedButtons();
     }
 
-
-    static get maxRows() {
-        return MAX_ROWS;
-    }
-
-    static get maxColumns() {
-        return MAX_COLUMNS;
-    }
+    static get ButtonClass() { return OBButtonEditable; }
+    static get maxRows() { return MAX_ROWS; }
+    static get maxColumns() { return MAX_COLUMNS; }
 }
 
 export { 

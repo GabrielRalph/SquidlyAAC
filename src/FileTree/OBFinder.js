@@ -2,12 +2,13 @@ import { AACBoard, AACGrid } from "../AACWebComponent/aac.js";
 import { SvgPlus } from "../Utils/SvgPlus/4.js";
 import { Path, PATH_SEPERATOR } from "./FileSystem/Path.js";
 import { FileSystemUI, FSColumn, FSFileIcon } from "./FileSystem/FileSystemUI.js";
-import { getBoard, downloadOBZ } from "../Firebase/boards.js";
+import { getBoard, downloadOBZ, uploadOBZToFiles, pickOBZ } from "../Firebase/boards.js";
 import { META_KEY, registerKeyBindings } from "../Utils/keybindings.js";
-import { notification, openEditor, openViewer } from "../shared.js";
+import { openEditor, openViewer } from "../shared.js";
 import { OBFStats } from "./OBFileSystem.js";
 import { AACGridCanvas } from "../AACWebComponent/aac-canvas.js";
 import { Icon } from "../Utils/Icons/icons.js";
+import { notify } from "../Utils/Notifications/notifications.js";
 
 /**
  * @typedef {import("./OBFileSystem.js").OBFileSystem} OBFileSystem
@@ -41,7 +42,11 @@ class OBFSColumn extends FSColumn {
                     binding: META_KEY + "B",
                     action: () => {root.newBoard(fstat.path)}
                 },
-                
+                {
+                    label: "Upload OBZ",
+                    icon: "<i-bw file-upload></i-bw>",
+                    action: () => {root.uploadOBZ(fstat.path)}
+                }
                 // ...(fstat.isBoard ? [
                 //     "seperator",
                 //     fstat.isFavourite ?  {
@@ -140,6 +145,13 @@ class OBFileIcon extends FSFileIcon {
                     binding: META_KEY + "B",
                     action: () => {root.newBoard(fstat.path)}
                 },
+                ...(fstat.isBoard ? [] : [
+                    {
+                        label: "Upload OBZ",
+                        action: () => {root.uploadOBZ(fstat.path)},
+                        icon: "<i-bw file-upload></i-bw>"
+                    }
+                ]),
                 "seperator",
                 ...(fstat.isBoard ? [
                     fstat.favourite ?  {
@@ -240,11 +252,14 @@ class OBFileIcon extends FSFileIcon {
                         action: () => root.downloadBoardImage(fstat)
                     },
                     {
-                        label: "Export OBZ",
-                        icon: "<i-bw file></i-bw>",
+                        label: "Download OBZ",
+                        icon: "<i-bw file-download></i-bw>",
                         action: async() => {
-                            notification("Downloading OBZ");
+                            let handle = notify("<b>OBZ Download:</b> Searching linked boards.");
                             const obz = await downloadOBZ(fstat.boardID, fstat.path.name);
+                            handle.message = " <b>OBZ Download:</b> Downloaded!";
+                            handle.role = "success";
+                            handle.closeAfter(2000);
                         }
                     },
                     "seperator",
@@ -254,9 +269,9 @@ class OBFileIcon extends FSFileIcon {
                         action: async () => {
                             try {
                                 await navigator.clipboard.writeText(fstat.boardID);
-                                notification("Copied");
+                                notify("Copied", "success", 2000);
                             } catch(e) {
-                                notification("Failed to copy");
+                                notify("Failed to copy");
                             }
                         }
                     }
@@ -432,6 +447,49 @@ export class OBFinder extends FileSystemUI {
             }
         }
     }
+
+    async uploadOBZ(path, newName = null) {
+        if (!this.fs) return;
+        path = Path.parse(path);
+
+        let file = await pickOBZ();
+
+        let id = null;
+        if (file) {
+
+            if (!newName) {
+                newName = await this.prompt({
+                    message: "Enter a name for the new uploaded OBZ grid set:",
+                    defaultValue: file.name.replace(".obz",""),
+                    validator: (name) => {
+                        const newPath = path.join(name);
+                        if (!name) return "Name cannot be empty";
+                        if (name.includes(PATH_SEPERATOR)) return `Name cannot contain "${PATH_SEPERATOR}"`;
+                        if (this.fs.exists(newPath)) {
+                            return "A file or folder with this name already exists";
+                        }
+                        return true;
+                    },
+                    yesValue: "Create",
+                    noValue: "Cancel"
+                })
+            }
+    
+            if (newName) {
+                const newPath = path.join(newName);
+                if (!this.fs.exists(newPath)) {
+                    let h = notify("<b>Uploading OBZ</b>")
+                    id = await uploadOBZToFiles(newPath.toString(), file, (m,r) => {
+                        h.message = m;
+                        h.role = r;
+                    });
+                    h.closeAfter(3000);
+                }
+            }
+        }
+        return id;
+    }
+
 
     async newFolder(path, newName = null) {
         if (!this.fs) return;
