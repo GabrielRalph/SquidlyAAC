@@ -928,7 +928,8 @@ class BoardSetWatcher {
         const newBoards = await Promise.all(
             boardSet.filter(id => !this.#boards[id])
                     .map(id => this.#loadBoard(id))
-        )
+        ).filter(Boolean)
+        
         this.#buildBoardPathMap();
         return newBoards.flatMap(board => board.linkedBoards)
                         .map(linked => linked.getDataURL());
