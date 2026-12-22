@@ -409,7 +409,16 @@ export class OBFinder extends FileSystemUI {
 
     async uploadThumbnail(path) {
         if (!this.fs) return false;
-        await this.fs.uploadThumbnail(path);
+        let h = null;
+        await this.fs.uploadThumbnail(path, (m, r) => {
+            if (!h) { 
+                h = notify(m, r)
+            } else {
+                h.message = m;
+                h.role = r;
+            }
+        });
+        h?.closeAfter(2000);
     }
 
     async removeThumbnail(path) {

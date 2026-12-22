@@ -54,6 +54,8 @@ button {
     gap: 0.5em;
     justify-content: center;
     background: var(--_button-bg);
+
+    font: inherit;
 }
 button[primary] {
     background-color: var(--_selected-bg);
@@ -166,7 +168,10 @@ fs-head {
     align-items: center;
     justify-content: space-between;
 }
-
+fs-head button {
+    font-weight: normal;
+    font-size: 0.91em;
+}
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /* ~~~~~~~~~~~~~~~~~~ COLUMN STYLES ~~~~~~~~~~~~~~~~~~ */

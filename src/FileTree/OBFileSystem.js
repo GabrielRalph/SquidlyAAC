@@ -236,15 +236,25 @@ class OBFileSystem extends FirestoreFileSystem {
             uploader.maxSize = THUMBNAIL_SIZE;
 
             await uploader.getFile();
-            await uploader.resizeImage();
 
+            onProgress?.("<b>Icon Upload</b>: Resizing Icon.")
+            await uploader.resizeImage();
+            const newSize = uploader.imageFile.size;
+
+            onProgress?.("<b>Icon Upload</b>: Uploading Icon 0%.")
             for (let stat of stats) {
                 this._updateFileByID(stat.boardID, { thumbnail: uploader.imageURL });
                 this.triggerUpdate();
             }
-
+            
+            let pMap = new Map();
             let uploads = await Promise.all(stats.map(async stat => {
                 const u = uploader.clone();
+                u.onProgress = (s) => {
+                    pMap.set(u, s.bytesTransferred)
+                    let total = [...pMap.values()].reduce((a,b)=>a+b,0)
+                    onProgress?.(`<b>Icon Upload</b>: Uploading Icon ${Math.floor(total/(newSize * stats.length)*100)}%.`)
+                }
                 if (await u.upload(`board-thumbnails/${stat.boardID}`)) {
                     this._updateFileByID(stat.boardID, { thumbnail: u.imageURL });
                     this.triggerUpdate();
@@ -256,6 +266,7 @@ class OBFileSystem extends FirestoreFileSystem {
             if (uploads.some(Boolean)) {
                 this.fullUpdate();
             }
+            onProgress?.("<b>Icon Upload</b>: Done")
         }
     }
 

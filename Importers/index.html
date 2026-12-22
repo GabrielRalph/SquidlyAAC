@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Tester | Squidly</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.svg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&display=swap');
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            grid-template-columns: 22rem 1fr;
+            font-family: 'Inclusive Sans', Arial, Helvetica, sans-serif;
+            background: #333232;
+            color: #eee;
+            font-size: 14px;
+        }
+
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.6rem 1rem;
+            background: #262625;
+            border-bottom: 1px solid #444;
+        }
+        header h1 { font-size: 1rem; margin: 0; font-weight: 600; }
+        #status { opacity: 0.8; }
+        #status.error { color: #ff7b7b; opacity: 1; }
+
+        aside {
+            overflow-y: auto;
+            border-right: 1px solid #444;
+            background: #2b2a2a;
+        }
+        aside h2 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.6;
+            margin: 0.8rem 1rem 0.4rem;
+        }
+        #board-list { list-style: none; margin: 0; padding: 0; }
+        #board-list li {
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #383737;
+            cursor: pointer;
+        }
+        #board-list li:hover { background: #3a3939; }
+        #board-list li.current { background: #45566e; }
+        #board-list .name { font-weight: 600; }
+        #board-list .meta { font-size: 0.8rem; opacity: 0.65; margin-top: 0.15rem; word-break: break-all; }
+        #board-list .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 0 0.4em;
+            border-radius: 0.3em;
+            margin-left: 0.4em;
+            background: #5b7;
+            color: #111;
+            vertical-align: middle;
+        }
+        #board-list .tag.orphan { background: #d95; }
+
+        main { position: relative; overflow: hidden; }
+        aac-board {
+            position: absolute;
+            inset: 0;
+            display: block;
+            font-size: 1.3vw;
+        }
+        .empty {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+        }
+        body[loaded] .empty { display: none; }
+        body:not([loaded]) aac-board { visibility: hidden; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Import Tester</h1>
+        <input type="file" id="file" accept=".obz,.gridset">
+        <span id="status">Load an .obz or .gridset file.</span>
+    </header>
+    <aside>
+        <h2>Boards</h2>
+        <ul id="board-list"></ul>
+    </aside>
+    <main>
+        <div class="empty">No board set loaded</div>
+    </main>
+</body>
+
+<script type="module">
+    import "./index.js";
+</script>
+</html>
