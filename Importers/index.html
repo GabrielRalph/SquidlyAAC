@@ -68,6 +68,30 @@
             vertical-align: middle;
         }
         #board-list .tag.orphan { background: #d95; }
+        #board-list li[hidden] { display: none; }
+        #board-list .matches { font-size: 0.8rem; margin-top: 0.3rem; }
+        #board-list .matches div { opacity: 0.85; }
+        #board-list mark { background: #f7da64; color: #111; border-radius: 0.2em; }
+
+        .search {
+            position: sticky;
+            top: 0;
+            padding: 0.6rem 1rem;
+            background: #2b2a2a;
+            border-bottom: 1px solid #444;
+            z-index: 1;
+        }
+        .search input {
+            width: 100%;
+            padding: 0.4rem 0.6rem;
+            font: inherit;
+            color: inherit;
+            background: #1f1f1f;
+            border: 1px solid #555;
+            border-radius: 0.4rem;
+        }
+        #search-count { font-size: 0.75rem; opacity: 0.6; margin-top: 0.3rem; }
+        #search-count:empty { display: none; }
 
         main { position: relative; overflow: hidden; }
         aac-board {
@@ -95,6 +119,10 @@
         <span id="status">Load an .obz or .gridset file.</span>
     </header>
     <aside>
+        <div class="search">
+            <input type="search" id="search" placeholder="Search boards for a phrase…" autocomplete="off">
+            <div id="search-count"></div>
+        </div>
         <h2>Boards</h2>
         <ul id="board-list"></ul>
     </aside>

@@ -2,7 +2,7 @@ import { AACBoard, AACGrid } from "../AACWebComponent/aac.js";
 import { SvgPlus } from "../Utils/SvgPlus/4.js";
 import { Path, PATH_SEPERATOR } from "./FileSystem/Path.js";
 import { FileSystemUI, FSColumn, FSFileIcon } from "./FileSystem/FileSystemUI.js";
-import { getBoard, downloadOBZ, uploadOBZToFiles, pickOBZ } from "../Firebase/boards.js";
+import { getBoard, downloadOBZ, uploadBoardSetFile, pickBoardSetFile, BOARD_SET_FILE_TYPES, getBoardSetFileType } from "../Firebase/boards.js";
 import { META_KEY, registerKeyBindings } from "../Utils/keybindings.js";
 import { openEditor, openViewer } from "../shared.js";
 import { OBFStats } from "./OBFileSystem.js";
@@ -43,9 +43,9 @@ class OBFSColumn extends FSColumn {
                     action: () => {root.newBoard(fstat.path)}
                 },
                 {
-                    label: "Upload OBZ",
+                    label: "Upload (OBZ, gridset)",
                     icon: "<i-bw file-upload></i-bw>",
-                    action: () => {root.uploadOBZ(fstat.path)}
+                    action: () => {root.uploadBoardSet(fstat.path)}
                 }
                 // ...(fstat.isBoard ? [
                 //     "seperator",
@@ -147,8 +147,8 @@ class OBFileIcon extends FSFileIcon {
                 },
                 ...(fstat.isBoard ? [] : [
                     {
-                        label: "Upload OBZ",
-                        action: () => {root.uploadOBZ(fstat.path)},
+                        label: "Upload (OBZ, gridset)",
+                        action: () => {root.uploadBoardSet(fstat.path)},
                         icon: "<i-bw file-upload></i-bw>"
                     }
                 ]),
@@ -457,19 +457,25 @@ export class OBFinder extends FileSystemUI {
         }
     }
 
-    async uploadOBZ(path, newName = null) {
+    async uploadBoardSet(path, newName = null) {
         if (!this.fs) return;
         path = Path.parse(path);
 
-        let file = await pickOBZ();
+        let file = await pickBoardSetFile();
 
         let id = null;
         if (file) {
+            const type = getBoardSetFileType(file);
+            if (!type) {
+                notify(`<b>Upload:</b> Unsupported file type <br><b>${file.name}</b>`, "error", 3000);
+                return null;
+            }
+            const { label, extension } = BOARD_SET_FILE_TYPES[type];
 
             if (!newName) {
                 newName = await this.prompt({
-                    message: "Enter a name for the new uploaded OBZ grid set:",
-                    defaultValue: file.name.replace(".obz",""),
+                    message: `Enter a name for the new uploaded ${label} board set:`,
+                    defaultValue: file.name.replace(new RegExp(`\\.${extension}$`, "i"), ""),
                     validator: (name) => {
                         const newPath = path.join(name);
                         if (!name) return "Name cannot be empty";
@@ -487,8 +493,8 @@ export class OBFinder extends FileSystemUI {
             if (newName) {
                 const newPath = path.join(newName);
                 if (!this.fs.exists(newPath)) {
-                    let h = notify("<b>Uploading OBZ</b>")
-                    id = await uploadOBZToFiles(newPath.toString(), file, (m,r) => {
+                    let h = notify(`<b>Uploading ${label}</b>`)
+                    id = await uploadBoardSetFile(newPath.toString(), file, (m,r) => {
                         h.message = m;
                         h.role = r;
                     });

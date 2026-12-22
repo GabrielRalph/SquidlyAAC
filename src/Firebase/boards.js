@@ -1072,10 +1072,33 @@ async function downloadOBZ(rootID, filename) {
 }
 
 
-async function pickOBZ() {
+/**
+ * Board set file types the OBBoards-upload function accepts, keyed by the
+ * type name it expects. Mirrors UPLOAD_TYPES in Functions/functions/OBBoards/upload.js.
+ */
+const BOARD_SET_FILE_TYPES = Object.freeze({
+    OBZ: { extension: "obz", label: "OBZ", validate: async (file) => parseOBZ(await getBuffer(file)) },
+    GRIDSET: { extension: "gridset", label: "Gridset" },
+});
+
+/**
+ * @param {File} file
+ * @returns {string|null} The key of BOARD_SET_FILE_TYPES for the file, or null if unsupported.
+ */
+function getBoardSetFileType(file) {
+    const ext = file?.name?.split(".").pop()?.toLowerCase();
+    return Object.keys(BOARD_SET_FILE_TYPES).find(type => BOARD_SET_FILE_TYPES[type].extension === ext) || null;
+}
+
+/**
+ * Opens a file picker for any supported board set file.
+ * @param {string[]} [types] - Keys of BOARD_SET_FILE_TYPES to allow; defaults to all.
+ * @returns {Promise<File|null>}
+ */
+async function pickBoardSetFile(types = Object.keys(BOARD_SET_FILE_TYPES)) {
     const input = document.createElement("input")
     input.type = "file"
-    input.accept = ".obz"
+    input.accept = types.map(t => "." + BOARD_SET_FILE_TYPES[t].extension).join(",")
     return new Promise(resolve => {
         input.onchange = async () => {
             const file = input.files[0]
@@ -1097,38 +1120,56 @@ async function getBuffer(file) {
 }
 
 
-async function uploadOBZToFiles(pathRoot, obz, status) {
+/**
+ * Uploads a board set file (OBZ or gridset) and imports it into the user's files.
+ * @param {string} pathRoot - Where to put the boards.
+ * @param {File} [file] - The file to upload; if omitted the user is asked to pick one.
+ * @param {(message: string, role?: string) => void} [status]
+ * @returns {Promise<string|null>} The ID of the root board (or folder of roots), or null on failure.
+ */
+async function uploadBoardSetFile(pathRoot, file, status) {
     let onUpdate = status instanceof Function ? status : console.log;
     let rootID = null;
+    let label = "Board";
     try {
-        if (obz == null) {
-            obz = await pickOBZ()
+        if (file == null) {
+            file = await pickBoardSetFile()
+            if (file == null) return null;
         }
 
-        onUpdate("<b>OBZ Upload:</b> Parsing")
+        const type = getBoardSetFileType(file);
+        if (!type) {
+            onUpdate(`<b>Upload:</b> Unsupported file type <br><b>${file.name}</b>`, "error")
+            return null;
+        }
+        const { extension, validate } = BOARD_SET_FILE_TYPES[type];
+        label = BOARD_SET_FILE_TYPES[type].label;
 
-        // Client side parse to check validity
-        parseOBZ(await getBuffer(obz))
+        // Client side parse to check validity, where we have a parser
+        if (validate) {
+            onUpdate(`<b>${label} Upload:</b> Parsing`)
+            await validate(file)
+        }
 
-        const fileName = crypto.randomUUID() + ".obz"
-        onUpdate("<b>OBZ Upload:</b> Uploading 0%")
+        const fileName = crypto.randomUUID() + "." + extension
+        onUpdate(`<b>${label} Upload:</b> Uploading 0%`)
 
-        await FB.uploadFileToCloud(obz, `obz-uploads/${FB.getUID()}/${fileName}`, (s) => {
-            onUpdate(`<b>OBZ Upload:</b> Uploading ${((s.bytesTransferred / s.totalBytes) * 100).toFixed(0)}%`)
+        await FB.uploadFileToCloud(file, `obz-uploads/${FB.getUID()}/${fileName}`, (s) => {
+            onUpdate(`<b>${label} Upload:</b> Uploading ${((s.bytesTransferred / s.totalBytes) * 100).toFixed(0)}%`)
         }, undefined, false);
 
 
-        onUpdate("<b>OBZ Upload:</b> Moving to files")
-        const res = await FB.callFunction("OBBoards-uploadOBZ", { fileName, pathRoot }, "australia-southeast1");
+        onUpdate(`<b>${label} Upload:</b> Moving to files`)
+        const res = await FB.callFunction("OBBoards-upload", { type, fileName, pathRoot }, "australia-southeast1");
 
         if (res.data.errors.length) {
-            onUpdate(`<b>OBZ Upload:</b>An error occurred uploading the OBZ <br><b>${res.data.errors[0]}</b>`, "error")
+            onUpdate(`<b>${label} Upload:</b> An error occurred uploading the ${label} <br><b>${res.data.errors[0]}</b>`, "error")
         } else {
-            onUpdate("<b>OBZ Upload:</b> Uploaded successfully", "success")
+            onUpdate(`<b>${label} Upload:</b> Uploaded successfully`, "success")
             rootID = res.data.rootID;
         }
     } catch(e) {
-        onUpdate(`<b>OBZ Upload:</b> An error occurred parsing the OBZ <br><b>${e.message}</b>`, "error")
+        onUpdate(`<b>${label} Upload:</b> An error occurred processing the ${label} <br><b>${e.message}</b>`, "error")
     }
 
     return rootID;
@@ -1155,6 +1196,8 @@ export {
     getRecentBoards,
     getUserInfo,
 
-    uploadOBZToFiles,
-    pickOBZ
+    BOARD_SET_FILE_TYPES,
+    getBoardSetFileType,
+    uploadBoardSetFile,
+    pickBoardSetFile
 };

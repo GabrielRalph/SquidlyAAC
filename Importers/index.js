@@ -96,6 +96,7 @@ function setStatus(text, isError = false) {
 
 function renderList({ boards, rootID }) {
     listEl.innerHTML = "";
+    searchIndex.clear();
     const unique = [...new Map(Object.entries(boards).map(([k, b]) => [b, k])).entries()];
     const reachable = reachableFrom(boards, rootID);
 
@@ -123,12 +124,88 @@ function renderList({ boards, rootID }) {
             (broken ? ` (${broken} broken)` : "") +
             ` · ${key}`;
 
-        li.append(name, meta);
+        const matches = document.createElement("div");
+        matches.className = "matches";
+
+        li.append(name, meta, matches);
         li.addEventListener("click", () => aacBoard.gotoBoard(key));
+        searchIndex.set(li, { name: board.name || "", phrases: boardPhrases(board), matches });
         listEl.appendChild(li);
     }
     highlightCurrent();
+    applySearch();
 }
+
+/* ------------------------------------------------------------------ */
+/* Search                                                              */
+/* ------------------------------------------------------------------ */
+
+const searchEl = document.getElementById("search");
+const searchCountEl = document.getElementById("search-count");
+
+/** @type {Map<HTMLLIElement, {name: string, phrases: string[], matches: HTMLElement}>} */
+const searchIndex = new Map();
+
+const normalise = (s) => String(s).toLowerCase().replace(/\s+/g, " ").trim();
+
+/** Every distinct phrase on a board: button labels, spoken text and inserted text. */
+function boardPhrases(board) {
+    const phrases = new Set();
+    for (const b of board.buttons) {
+        for (const p of [b.label, b.vocalization, b.textInserted]) {
+            if (p && p.trim()) phrases.add(p.replace(/\s+/g, " ").trim());
+        }
+    }
+    return [...phrases];
+}
+
+/** Puts the text in `el`, with each occurrence of `query` (already normalised) marked. */
+function highlight(el, text, query) {
+    el.textContent = "";
+    const lower = text.toLowerCase();
+    let i = 0;
+    for (let j = lower.indexOf(query); j !== -1; j = lower.indexOf(query, i)) {
+        el.append(text.slice(i, j));
+        const mark = document.createElement("mark");
+        mark.textContent = text.slice(j, j + query.length);
+        el.append(mark);
+        i = j + query.length;
+    }
+    el.append(text.slice(i));
+}
+
+const MAX_SHOWN_MATCHES = 5;
+
+function applySearch() {
+    const query = normalise(searchEl.value);
+    let shown = 0;
+    for (const [li, { name, phrases, matches }] of searchIndex) {
+        matches.textContent = "";
+        if (!query) {
+            li.hidden = false;
+            continue;
+        }
+        const nameHit = normalise(name).includes(query);
+        const hits = phrases.filter(p => p.toLowerCase().includes(query));
+        li.hidden = !nameHit && hits.length === 0;
+        if (li.hidden) continue;
+        shown++;
+
+        for (const p of hits.slice(0, MAX_SHOWN_MATCHES)) {
+            const row = document.createElement("div");
+            highlight(row, `“${p}”`, query);
+            matches.appendChild(row);
+        }
+        if (hits.length > MAX_SHOWN_MATCHES) {
+            const more = document.createElement("div");
+            more.textContent = `+ ${hits.length - MAX_SHOWN_MATCHES} more`;
+            matches.appendChild(more);
+        }
+    }
+    searchCountEl.textContent = query ? `${shown} of ${searchIndex.size} boards match` : "";
+}
+
+searchEl.addEventListener("input", applySearch);
 
 function highlightCurrent() {
     const current = aacBoard.manager ? aacBoard.currentBoardID : null;
