@@ -105,20 +105,20 @@ class OBFileIcon extends FSFileIcon {
             fstat.isPublic ? (fstat.public ? "public" : "effective-public") : ""
         ].filter(Boolean).join("-");
         if (icon) {
-            iconArea.createChild("fs-i", {[icon]: true});
+            iconArea.createChild("fs-i", {i: icon});
         }
            
        
         let imain = iconArea.createChild("fs-i");
         switch (fstat.mode) {
             case OBFStats.MODES.Grid:
-                imain.toggleAttribute("grid", true);
+                imain.setAttribute("i", "grid");
                 break;
             case OBFStats.MODES.GridSet:
-                imain.toggleAttribute("grid-set", true);
+                imain.setAttribute("i", "grid-set");
                 break;
             case OBFStats.MODES.Folder:
-                imain.toggleAttribute("folder", true);
+                imain.setAttribute("i", "folder");
                 break;
         }
         

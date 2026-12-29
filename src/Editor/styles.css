@@ -114,10 +114,10 @@ i-bw {
     color: var(--c-darker);
     background-size: contain;
 }
-.fill-unknown[e-border] {
+.fill-unknown[i="e-border"] {
     background-image: var(--i-e-border-unknown);
 }
-.fill-unknown[e-letter-b] {
+.fill-unknown[i="e-letter-b"] {
     background-image: var(--i-e-letter-b-unknown);
 }
 .fill-transparent {
