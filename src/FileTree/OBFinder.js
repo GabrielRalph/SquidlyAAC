@@ -609,7 +609,7 @@ export class OBFinder extends FileSystemUI {
             `Boards that are both favourited and public appear on the Explore page, where anyone can view them.<br><br>
             By continuing, you confirm that you have the necessary rights and permissions to publicly share ${names} and all of ${its} content, including any images and personal information.<br><br>
             Only share content that is appropriate for public viewing.`,
-            [["Cancel", false], ["I Agree", true]]
+            [["Cancel", false], ["Share on Explore", true]]
         );
     }
 
