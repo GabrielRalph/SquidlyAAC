@@ -336,12 +336,12 @@ export class OBFinder extends FileSystemUI {
     KEY_BINDINGS = {
         "f": e => {
             if (this.fs && this.selection.length > 0) {
-                this.fs.toggleFavourite(this.selection);
+                this.toggleFavourite(this.selection);
             }
         },
         "p": e => {
              if (this.fs && this.selection.length > 0) {
-                this.fs.togglePublic(this.selection);
+                this.togglePublic(this.selection);
             }
         },
         "Backspace": e => {
@@ -566,7 +566,7 @@ export class OBFinder extends FileSystemUI {
         if (includesBoards) {
             confirm = await this.confirm(
                 `Are you sure you want to delete ${paths.map(p => `<b>${p.name}</b>`).join(", ")}?`,
-                [["Cancel", false], ["Delete", true]]
+                [["Cancel", false, true], ["Delete", true]]
             )
         }
 
@@ -584,14 +584,43 @@ export class OBFinder extends FileSystemUI {
         }
     }
 
-    toggleFavourite(path, bool) {
-        if (this.fs) {
+    /**
+     * Boards that are both favourited and public are listed on the
+     * explore page. If toggling the given property would cause any board to
+     * become listed, the user must agree that they have permission to share it.
+     * @param {Array<Path|string>|Path|string} paths
+     * @param {boolean} [bool] - The new value, or undefined to toggle each board.
+     * @param {"favourite"|"public"} prop - The property about to be changed.
+     * @returns {Promise<boolean>} True if the change can go ahead.
+     */
+    async #confirmSharePermission(paths, bool, prop) {
+        if (!Array.isArray(paths)) paths = [paths];
+        const otherProp = prop === "public" ? "favourite" : "public";
+
+        const newlyListed = paths
+            .map(p => this.fs.stat(p))
+            .filter(f => f && f.isBoard && !f[prop] && (bool ?? true) && f[otherProp]);
+
+        if (newlyListed.length === 0) return true;
+
+        const names = newlyListed.map(f => `<b>${f.path.name}</b>`).join(", ");
+        const its = newlyListed.length > 1 ? "their" : "its";
+        return await this.confirm(
+            `Boards that are both favourited and public appear on the Explore page, where anyone can view them.<br><br>
+            By continuing, you confirm that you have the necessary rights and permissions to publicly share ${names} and all of ${its} content, including any images and personal information.<br><br>
+            Only share content that is appropriate for public viewing.`,
+            [["Cancel", false], ["I Agree", true]]
+        );
+    }
+
+    async toggleFavourite(path, bool) {
+        if (this.fs && await this.#confirmSharePermission(path, bool, "favourite")) {
             this.fs.toggleFavourite(path, bool);
         }
     }
 
-    togglePublic(path, bool) {
-        if (this.fs) {
+    async togglePublic(path, bool) {
+        if (this.fs && await this.#confirmSharePermission(path, bool, "public")) {
             this.fs.togglePublic(path, bool);
         }
     }

@@ -256,6 +256,7 @@ class FileSystemUI extends SvgPlus {
             for (let option of options) {
                 row.createChild("div")
                 .createChild("button", {
+                    ...(option[2] ? {primary: true} : {}),
                     content: option[0],
                     events: {
                         click: () => resolve(option[1])
@@ -387,7 +388,7 @@ class FileSystemUI extends SvgPlus {
             if (this.fs.exists(newPath)) {
                 confirmed = await this.confirm(
                     `An item named “${newName}” already exists in this location. Do you want to replace it with the one you’re renaming?`,
-                    [["Stop", false], ["Replace", true]]
+                    [["Stop", false, true], ["Replace", true]]
                 );
             }
         }
@@ -407,7 +408,7 @@ class FileSystemUI extends SvgPlus {
          if (this.fs.exists(newPath)) {
             confirmed = await this.confirm(
                 `An item named “${fromPath.name}” already exists in this location. Do you want to replace it with the one you’re moving?`,
-                [["Stop", false], ["Replace", true]]
+                [["Stop", false, true], ["Replace", true]]
             )
         }
 

@@ -1,12 +1,47 @@
+
+# EDITOR 
+## bugs: 
+- path for boards not owned by the user in the nav preview apear blank
+- If search then close, keep search results until a label is edited
+
+## feature updates: 
+- PARTIAL: upload mp3 audio file
+- Load board finder to open explore page such that users can load other public boards.
+- improve copy paste to keep merged cells and layout
+- advanced hints similar ()
+- upload a background image
+
+
+# FINDER
+## feature updates:
+- sort columns 
+- file search
+- copy/paste
+- trashcan
+- change favourite to listed
+- export
+    - pdf
+- import 
+    - .ce
+
+# VIEWER 
+## feature updates:
+- settings (voice, speed/pitch, language)
+-+ indication for when a board is loading
+- more for session but import board into session
+
+# EXPLORE
+## feature-updates:
+- copy public board ()
+
+
+
+
+# HISTORY 
 # EDITOR 
 ## fast-fixes:
 - DONE: when you press find image the scroll bar to start at the top
 - DONE: hidden cells slightly opaque 
-
-## bugs: 
-- path for boards not owned by the user in the nav preview apear blank
-
-- If search then close, keep search results until a label is edited
 
 ###
 - DONE: When u starting editing a button that has a different font size it defaults to medium until after the label has been set
@@ -17,20 +52,9 @@
 - DONE: odd merge bug 
 - DONE: upload image function is broken
 
-
 ## feature updates: 
+- DONE: Import obf
 
-- upload mp3 audio file
-
-- Load board finder to open explore page such that users can load other public boards.
-
-- drag obf 
-
-- advanced hints similar ()
-
-- improve copy paste to keep merged cells and layout
-
-###
 - DONE: button to goto viewer
 - DONE: r,c input to set grid size
 - DONE: pop ups close when you click else where
@@ -47,7 +71,6 @@
 
 # FINDER
 ## fast-fixes:
-
 - DONE: Boards in root do not preload 
 - DONE: information when files is blank
 - DONE: root doesn't need delete,rename
@@ -55,65 +78,38 @@
 - DONE: double click opens the editor
 - DONE: button to add new board
 
+
 ## bugs:
 - DONE: updates from one tab don't properly propergate to another (try drag folder)
 
-
-## feature updates:
-
-- sort columns 
-
-- file search
-
-- copy/paste
-
-- trashcan
-
-- change favourite to listed
-
-###
+- DONE: public permision to share popup 
+# feature updates:
 - DONE: adding file thumbnails
 - DONE: Favorite root boards automatically
-
-
+- export
+    - DONE: obz
+- import 
+    - DONE: obz
+    - DONE: .gridset
 
 # VIEWER 
 ## bugs:
 - DONE: Show message when permision is denied
-- font size in text area to big 
+- DONE: font size in text area to big 
 
 ## feature updates:
 - DONE: text 2 speach in preview
 - DONE: text area to scroll into view
 
-- indication for when a board is loading
-
 
 # AAC GENERIC
-
 ## feature updates:
-- export to pdf + export grid set
-
-###
 - DONE: font size shared between all three
 - DONE: export to png
-
-
-
-
-# EXPLORE
-## feature-updates:
-- copy public board ()
-- upload obz
-
-
-###
 - DONE: Three dots to open menu
 - DONE: Hover effect on board card
 - DONE: Recent boards using local storage (if possible)
 - DONE: drop down for user
-
-# AAC SYSTEM
 - DONE: migrate all boards
-- Empty trash, delete past drafts
+- DONE: Empty trash, delete past drafts
 
