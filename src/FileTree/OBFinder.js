@@ -1,4 +1,4 @@
-import { AACBoard, AACGrid } from "../AACWebComponent/aac.js";
+import { AACBoard, AACGrid } from "../Utils/AAC/aac.js";
 import { SvgPlus } from "../Utils/SvgPlus/4.js";
 import { Path, PATH_SEPERATOR } from "./FileSystem/Path.js";
 import { FileSystemUI, FSColumn, FSFileIcon } from "./FileSystem/FileSystemUI.js";
@@ -6,7 +6,7 @@ import { getBoard, downloadOBZ, uploadBoardSetFile, pickBoardSetFile, BOARD_SET_
 import { META_KEY, registerKeyBindings } from "../Utils/keybindings.js";
 import { openEditor, openViewer } from "../shared.js";
 import { OBFStats } from "./OBFileSystem.js";
-import { AACGridCanvas } from "../AACWebComponent/aac-canvas.js";
+import { AACGridCanvas } from "../aac-canvas.js";
 import { Icon } from "../Utils/Icons/icons.js";
 import { notify } from "../Utils/Notifications/notifications.js";
 
@@ -32,42 +32,42 @@ class OBFSColumn extends FSColumn {
             [
                 {
                     label: "New Folder",
-                    icon: "<i-bw new-folder></i-bw>",
+                    icon: '<i-bw i="new-folder"></i-bw>',
                     binding: META_KEY + "F",
                     action: () => {root.newFolder(fstat.path)}
                 },
                 {
                     label: "New Board",
-                    icon: "<i-bw new-grid></i-bw>",
+                    icon: '<i-bw i="new-grid"></i-bw>',
                     binding: META_KEY + "B",
                     action: () => {root.newBoard(fstat.path)}
                 },
                 {
-                    label: "Upload (OBZ, gridset)",
-                    icon: "<i-bw file-upload></i-bw>",
+                    label: "Import (OBZ, .gridset)",
+                    icon: '<i-bw i="file-upload"></i-bw>',
                     action: () => {root.uploadBoardSet(fstat.path)}
                 }
                 // ...(fstat.isBoard ? [
                 //     "seperator",
                 //     fstat.isFavourite ?  {
                 //         label: "Unfavourite",
-                //         icon: "<i-c not-favourite></i-c>",
+                //         icon: '<i-c i="not-favourite"></i-c>',
                 //         action: () => {root.toggleFavourite(fstat.path, false)},
                 //         binding: "F"
                 //     } : {
                 //         label: "Favourite",
-                //         icon: "<i-c favourite></i-c>",
+                //         icon: '<i-c i="favourite"></i-c>',
                 //         action: () => {root.toggleFavourite(fstat.path, true)},
                 //         binding: "F"
                 //     },
                 //     fstat.public ? {
                 //         label: "Make Private",
-                //         icon: "<i-c not-favourite-public></i-c>",
+                //         icon: '<i-c i="not-favourite-public"></i-c>',
                 //         action: () => {root.togglePublic(fstat.path, false)},
                 //         binding: "P"
                 //     } : {
                 //         label: "Make Public",
-                //         icon: "<i-c favourite-public></i-c>",
+                //         icon: '<i-c i="favourite-public"></i-c>',
                 //         action: () => {root.togglePublic(fstat.path, true)},
                 //         binding: "P"
                 //     },
@@ -75,12 +75,12 @@ class OBFSColumn extends FSColumn {
                 // TODO
                 // {
                 //     label: "Copy",
-                //     icon: "<i-bw copy></i-bw>",
+                //     icon: '<i-bw i="copy"></i-bw>',
                 //     binding: "⌘C"
                 // },
                 // {
                 //     label: "Paste",
-                //     icon: "<i-bw paste></i-bw>",
+                //     icon: '<i-bw i="paste"></i-bw>',
                 //     binding: "⌘V"
                 // },
             ], event
@@ -135,44 +135,44 @@ class OBFileIcon extends FSFileIcon {
             [
                 {
                     label: "New Folder",
-                    icon: "<i-bw new-folder></i-bw>",
+                    icon: '<i-bw i="new-folder"></i-bw>',
                     binding: META_KEY + "F",
                     action: () => {root.newFolder(fstat.path)}
                 },
                 {
                     label: "New Board",
-                    icon: "<i-bw new-grid></i-bw>",
+                    icon: '<i-bw i="new-grid"></i-bw>',
                     binding: META_KEY + "B",
                     action: () => {root.newBoard(fstat.path)}
                 },
                 ...(fstat.isBoard ? [] : [
                     {
-                        label: "Upload (OBZ, gridset)",
+                        label: "Import (OBZ, .gridset)",
                         action: () => {root.uploadBoardSet(fstat.path)},
-                        icon: "<i-bw file-upload></i-bw>"
+                        icon: '<i-bw i="file-upload"></i-bw>'
                     }
                 ]),
                 "seperator",
                 ...(fstat.isBoard ? [
                     fstat.favourite ?  {
                         label: "Unfavourite",
-                        icon: "<i-c not-favourite></i-c>",
+                        icon: '<i-c i="not-favourite"></i-c>',
                         action: () => {root.toggleFavourite(fstat.path, false)},
                         binding: "F"
                     } : {
                         label: "Favourite",
-                        icon: "<i-c favourite></i-c>",
+                        icon: '<i-c i="favourite"></i-c>',
                         action: () => {root.toggleFavourite(fstat.path, true)},
                         binding: "F"
                     },
                     fstat.public ? {
                         label: "Make Private",
-                        icon: "<i-c not-favourite-public></i-c>",
+                        icon: '<i-c i="not-favourite-public"></i-c>',
                         action: () => {root.togglePublic(fstat.path, false)},
                         binding: "P"
                     } : {
                         label: "Make Public",
-                        icon: "<i-c public></i-c>",
+                        icon: '<i-c i="public"></i-c>',
                         action: () => {root.togglePublic(fstat.path, true)},
                         binding: "P"
                     },
@@ -181,25 +181,25 @@ class OBFileIcon extends FSFileIcon {
                 // TODO
                 // {
                 //     label: "Copy",
-                //     icon: "<i-bw copy></i-bw>",
+                //     icon: '<i-bw i="copy"></i-bw>',
                 //     binding: "⌘C"
                 // },
                 // {
                 //     label: "Paste",
-                //     icon: "<i-bw paste></i-bw>",
+                //     icon: '<i-bw i="paste"></i-bw>',
                 //     binding: "⌘V"
                 // },
                 {
                     label: "Delete",
-                    icon: "<i-bw trash></i-bw>",
-                    binding: "<i-bw delete-key></i-bw>",
+                    icon: '<i-bw i="trash"></i-bw>',
+                    binding: '<i-bw i="delete-key"></i-bw>',
                     action: () => {
                         root.deleteFromSelection(fstat.path);
                     }
                 },
                 {
                     label: "Rename",
-                    icon: "<i-bw edit-name></i-bw>",
+                    icon: '<i-bw i="edit-name"></i-bw>',
                     binding: META_KEY + "R",
                     action: () => root.rename(fstat.path)
                 },
@@ -208,7 +208,7 @@ class OBFileIcon extends FSFileIcon {
                 ...(fstat.isBoard ? [
                     {
                         label: "Upload Icon",
-                        icon: "<i-bw image></i-bw>",
+                        icon: '<i-bw i="image"></i-bw>',
                         binding: META_KEY + "I",
                         action: () => {
                             let selection = root.selection;
@@ -221,7 +221,7 @@ class OBFileIcon extends FSFileIcon {
                     ...(fstat.thumbnail ? [
                         {
                             label: "Delete Icon",
-                            icon: "<i-bw delete-image></i-bw>",
+                            icon: '<i-bw i="delete-image"></i-bw>',
                             binding:  META_KEY + "J",
                             action: () => {
                                 let selection = root.selection;
@@ -235,25 +235,25 @@ class OBFileIcon extends FSFileIcon {
                     "seperator",
                     {
                         label: "Open Editor",
-                        icon: "<i-bw edit></i-bw>",
+                        icon: '<i-bw i="edit"></i-bw>',
                         binding: "E",
                         action: () => openEditor(fstat.boardID)
                     },
                     {
                         label: "Open Viewer",
-                        icon: "<i-bw view></i-bw>",
+                        icon: '<i-bw i="view"></i-bw>',
                         binding: "V",
                         action: () => openViewer(fstat.boardID)
                     },
                     {
                         label: "Export Image",
-                        icon: "<i-bw print></i-bw>",
+                        icon: '<i-bw i="print"></i-bw>',
                         binding: META_KEY + "E",
                         action: () => root.downloadBoardImage(fstat)
                     },
                     {
-                        label: "Download OBZ",
-                        icon: "<i-bw file-download></i-bw>",
+                        label: "Export OBZ",
+                        icon: '<i-bw i="file-download"></i-bw>',
                         action: async() => {
                             let handle = notify("<b>OBZ Download:</b> Searching linked boards.");
                             const obz = await downloadOBZ(fstat.boardID, fstat.path.name);
@@ -265,7 +265,7 @@ class OBFileIcon extends FSFileIcon {
                     "seperator",
                     {
                         label: "Copy Board ID",
-                        icon: "<i-bw copy></i-bw>",
+                        icon: '<i-bw i="copy"></i-bw>',
                         action: async () => {
                             try {
                                 await navigator.clipboard.writeText(fstat.boardID);
@@ -277,7 +277,7 @@ class OBFileIcon extends FSFileIcon {
                     }
                     // {
                     //     label: "Open Draft Preview",
-                    //     icon: "<i-bw draft-view></i-bw>",
+                    //     icon: '<i-bw i="draft-view"></i-bw>',
                     //     action: () => openDraftPreview(fstat.boardID)
                     // },
                 ] : [])

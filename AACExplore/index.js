@@ -418,7 +418,7 @@ class AACExplore extends ShadowElement {
             ...AccessTextarea.usedStyleSheets,
             ...RoundedTabs.usedStyleSheets,
             ...GridIcon.usedStyleSheets,
-            import.meta.resolve("../Assets/AACIcons/icons.css"),
+            import.meta.resolve("../src/Utils/AAC/ICSS_Icons/icons.css"),
             import.meta.resolve("./index.css"),
         ]
     }

@@ -7,11 +7,11 @@
     --i-user-white: url('data:image/svg+xml,<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><circle cx="128" cy="128" r="119.835" style="fill: %23fff; opacity: .3;"/><circle cx="128" cy="80.203" r="47.553" style="fill: %23fff; opacity: .7;"/><path d="M128,141.011c-39.521,0-71.568,20.54-71.568,45.916,0,17.229.816,30.588,4.868,40.64,19.067,12.798,42.011,20.268,66.701,20.268,25.06,0,48.319-7.697,67.553-20.849,3.314-9.765,4.015-22.826,4.015-40.06,0-25.344-32.048-45.916-71.568-45.916Z" style="fill: %23fff; opacity: .7;"/></svg>');
 }
 
-[i="close"], [close] { --i-bg: var(--i-close); }
-[i="email"], [email] { --i-bg: var(--i-email); }
-[i="first-name"], [first-name] { --i-bg: var(--i-first-name); }
-[i="last-name"], [last-name] { --i-bg: var(--i-last-name); }
-[i="user-white"], [user-white] { --i-bg: var(--i-user-white); }
+[i="close"] { --i-bg: var(--i-close); }
+[i="email"] { --i-bg: var(--i-email); }
+[i="first-name"] { --i-bg: var(--i-first-name); }
+[i="last-name"] { --i-bg: var(--i-last-name); }
+[i="user-white"] { --i-bg: var(--i-user-white); }
 i-bw {
     background-color: currentColor;
     mask-image: var(--i-bg);
@@ -21,7 +21,21 @@ i-bw {
     mask-position: center;
     mask-size: contain;
     mask-repeat: no-repeat;
+    position: relative;
 }
+i-bw::after, i-bw::before, i-bw > i {
+    display: inline-block;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    background-color: currentColor;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
 i-c {
     background-image: var(--i-bg);
     display: inline-block;

@@ -1,4 +1,4 @@
-import { AACBoard} from "../AACWebComponent/aac.js";
+import { AACBoard} from "../Utils/AAC/aac.js";
 import { AACEditorGrid, OBBoardEditable } from "./aac-editable.js";
 import { ColorPicker } from "../CustomElements/color-picker.js";
 import { FastFindSymbolList, SymbolFinder } from "../IconSearch/symbol-finder.js";
@@ -7,7 +7,7 @@ import { ActionsPanel, NavigationPanel } from "./editor-actions.js";
 import { Icon } from "../Utils/Icons/icons.js";
 import { BoardFinder } from "./editor-finder.js";
 import { META_KEY, registerKeyBindings, setActiveKeyBindingSet } from "../Utils/keybindings.js";
-import { AACGridCanvas } from "../AACWebComponent/aac-canvas.js";
+import { AACGridCanvas } from "../aac-canvas.js";
 import { openFiles, openNewEditor, openViewer } from "../shared.js";
 import { SvgPlus } from "../Utils/SvgPlus/4.js";
 import { ShadowElement } from "../Utils/SvgPlus/shadow-element.js";

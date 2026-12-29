@@ -1,5 +1,6 @@
 import * as FB from "../src/Firebase/firebase.js";
-import { AACBoard } from "../src/AACWebComponent/aac.js";
+import "../src/Firebase/text2speech.js"; // Registers the speech provider for AACBoard
+import { AACBoard } from "../src/Utils/AAC/aac.js";
 import { parseOBZ } from "../src/Utils/OpenBoard/obz-export.js";
 import { parseGridset } from "../src/Utils/OpenBoard/gridset-import.js";
 

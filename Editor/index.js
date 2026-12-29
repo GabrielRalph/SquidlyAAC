@@ -36,12 +36,12 @@ function addBoardIDToURL(boardID) {
 
 const HIDE_STYLE = {
     opacity: 0,
-    "pointer-events": "none",
+    "visibility": "hidden"
 }
 
 const SHOW_STYLE = {
     opacity: 1,
-    "pointer-events": "all",
+    "visibility": "visible"
 }
 
 class EditorSession extends SvgPlus {

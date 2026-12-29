@@ -1,4 +1,4 @@
-import { AACButton, AACClick, AACGrid } from "../AACWebComponent/aac.js";
+import { AACButton, AACClick, AACGrid } from "../Utils/AAC/aac.js";
 import { OBBoard } from "../Utils/OpenBoard/openboard.js";
 import { OBBoardEditable } from "./openboard-editable.js";
 
@@ -6,17 +6,12 @@ import { OBBoardEditable } from "./openboard-editable.js";
  * Editor AAC Variations
  */
 class AACButtonEditable extends AACButton {
-     /**
-     * @param {string} button_id
-     * @param  {OBBoard} board
-     * @param {string} group
+    /**
+     * @override
+     * @param {OBButton} button
      */
-    constructor(button_id, board, group) {
-        super(button_id, board, group)
-        const {button} = this;
-        if (!button || button.hidden) {
-            this.colorTheme = "hidden";
-        }
+    getButtonColorTheme(button) {
+        return button.hidden ? "hidden" : "white";
     }
 
     get buttonID() { return this.button.id }
@@ -28,29 +23,39 @@ class AACButtonEditable extends AACButton {
      */
     async editLabel(onUpdate) {
         this.toggleAttribute("editing", true);
+
+        // The element is reused after the edit, so the listeners must be removed
+        const listeners = new AbortController();
+        const {signal} = listeners;
         const result = await new Promise((resolve, reject) => {
             this.displayValueElement.setAttribute("contenteditable", "plaintext-only");
-            
+
             this.displayValueElement.addEventListener("input", (e) => {
                 if (onUpdate instanceof Function) onUpdate(this.displayValueElement.innerText);
-            })
+            }, {signal})
 
             this.displayValueElement.addEventListener("blur", (e) => {
                 const newValue = this.displayValueElement.innerText;
                 this.displayValueElement.removeAttribute("contenteditable");
                 resolve(newValue);
-            })
+            }, {signal})
 
             this.displayValueElement.addEventListener("keydown", (e) => {
                 if (e.key === "Enter") {
                     e.preventDefault();
                     this.displayValueElement.blur();
                 }
-            })
+            }, {signal})
 
             this.displayValueElement.focus();
             document.execCommand("selectAll", false, null);
         })
+        listeners.abort();
+        this.toggleAttribute("editing", false);
+
+        // Replace the content left by the browser's editing, and keep
+        // displayValue in sync with the text that is displayed.
+        this.displayValue = result;
         return result;
     }
 }
@@ -158,18 +163,21 @@ class AACEditorGrid extends AACGrid {
         const root = this;
         class B extends AACButtonEditable { 
             constructor(button_id, group) { 
-                super(button_id, board, "aa-"+group); 
+                super(button_id, board, group);
                 this.events = {
                     "dblclick": () => {
                         if (root.onDoubleClick instanceof Function) {
-                            root.onDoubleClick(button_id);
+                            root.onDoubleClick(this.buttonID);
                         }
                     }
                 }
-            } 
+            }
         }
         return B;
-    }   
+    }
+
+    /** @override */
+    getButtonGroup(row) { return "aa-" + row; }
 
 
     /**

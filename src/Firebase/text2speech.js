@@ -1,5 +1,6 @@
 import { PromiseChain } from "../Utils/promise-chain.js";
 import { Debugger } from "../Utils/debugger.js";
+import { setText2SpeechManager } from "../Utils/text2speach-proxy.js";
 import * as FB from "./firebase.js";
 
 /**
@@ -375,6 +376,13 @@ async function speak(utterance, override = false, voiceName = STATE.name) {
         override
     )
 }
+
+// Importing this module makes it the speech provider for the components in
+// Utils. The proxy's second speak argument (broadcast) is not an override.
+setText2SpeechManager({
+    loadUtterances: (utterances) => loadUtterances(utterances),
+    speak: (utterance) => speak(utterance),
+});
 
 export {
     loadUtterances,

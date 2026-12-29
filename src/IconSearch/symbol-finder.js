@@ -20,6 +20,7 @@ import { Icon } from "../Utils/Icons/icons.js";
 import { RoundedTabs } from "../Utils/RoundedTabs/rounded-tabs.js";
 import { CheckBox, SymbolDisplay, OptionSlider, SelectionToggle } from "./components.js";
 import { Uploader } from "./symbol-upload.js";
+import { addAuthChangeListener, getUID, getUser } from "../Firebase/firebase.js";
 
 
 class VariantOptions extends SvgPlus {
@@ -264,6 +265,13 @@ class SearchWindow extends SvgPlus {
 
 
     async search(text) {
+        // Searching requires a user, keep the text so that it 
+        // can be searched after signing in
+        if (!getUser()) {
+            this.searchInput.value = text;
+            return;
+        }
+
         if (text !== this.#currentSearchValue) {
             this.searchInput.value = text;
             this.toggleAttribute("loading", true);
@@ -318,8 +326,6 @@ class RecentSymbols extends SvgPlus {
 }
 
 
-
-
 class FastFindSymbolList extends SvgPlus {
     #lastQuery = "";
     #results = []
@@ -343,28 +349,34 @@ class FastFindSymbolList extends SvgPlus {
     }
 
     async search(query) {
-        query = (query || "").trim();
-        if (query && query !== this.#lastQuery) {
-            this.toggleAttribute("searching", true);
-            this.#renderResults([]);
-            this.#lastQuery = query;
-
-            let symbols = await textSearch(query);
-            if (this.#lastQuery === query) {
-                this.#results = symbols;
-                this.#renderResults(symbols);
-
-                if (symbols.length < this.#numberOfSymbols) {
-                    let semanticSymbols = await semanticSearch(query);
-                    if (this.#lastQuery === query) {
-                        const idSet = new Set(symbols.map(s => s.id));
-                        const combined = [...symbols, ...semanticSymbols.filter(s => !idSet.has(s.id))];
-                        this.#results = combined;
-                        this.#renderResults();
+        if (getUser()) {
+            this.toggleAttribute("needs-auth", false);
+            query = (query || "").trim();
+            if (query && query !== this.#lastQuery) {
+                this.toggleAttribute("searching", true);
+                this.#results = [];
+                this.#renderResults();
+                this.#lastQuery = query;
+    
+                let symbols = await textSearch(query);
+                if (this.#lastQuery === query) {
+                    this.#results = symbols;
+                    this.#renderResults(symbols);
+    
+                    if (symbols.length < this.#numberOfSymbols) {
+                        let semanticSymbols = await semanticSearch(query);
+                        if (this.#lastQuery === query) {
+                            const idSet = new Set(symbols.map(s => s.id));
+                            const combined = [...symbols, ...semanticSymbols.filter(s => !idSet.has(s.id))];
+                            this.#results = combined;
+                            this.#renderResults();
+                        }
                     }
                 }
+                this.toggleAttribute("searching", false);
             }
-            this.toggleAttribute("searching", false);
+        } else {
+            this.toggleAttribute("needs-auth", true);
         }
     }
 
@@ -425,6 +437,22 @@ class SymbolFinder extends ShadowElement {
             transition: "opacity 0.2s ease-in-out",
             "pointer-events": "none"
         };
+
+        this.#updateAuth(getUser());
+        addAuthChangeListener((user) => this.#updateAuth(user));
+    }
+
+    /** Shows the sign in overlay when there is no user, and runs any
+     *  search that was requested while signed out once the user signs in. */
+    #updateAuth(user) {
+        this.root.toggleAttribute("needs-auth", !user);
+        // Prevents the content behind the overlay from being focused
+        this.#tabs.toggleAttribute("inert", !user);
+
+        const pendingSearch = this.#searchWindow.searchInput.value;
+        if (user && pendingSearch) {
+            this.#searchWindow.search(pendingSearch);
+        }
     }
 
     #forwardSymbol(symbol) {

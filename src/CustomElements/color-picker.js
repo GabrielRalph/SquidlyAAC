@@ -230,7 +230,7 @@ class ColorSampler extends SvgPlus {
                         }
                     }
                 }
-            }).createChild("i-bw", {"e-eyedrop": true})
+            }).createChild("i-bw", {"i": "e-eyedrop"})
         }
         this.#render(0);
     }

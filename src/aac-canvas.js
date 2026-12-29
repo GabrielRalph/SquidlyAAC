@@ -1,6 +1,6 @@
-import { OBBoard } from "../Utils/OpenBoard/openboard.js";
-import { SvgPlus, Vector } from "../Utils/SvgPlus/4.js";
-import { wrapText } from "../Utils/Textarea/textarea.js";
+import { OBBoard } from "./Utils/OpenBoard/openboard.js";
+import { SvgPlus, Vector } from "./Utils/SvgPlus/4.js";
+import { wrapText } from "./Utils/Textarea/textarea.js";
 
 const F45RAD = 1 / Math.tan(3 * Math.PI / 8);
 const TEXT_FONT_FAMILY = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif";
@@ -290,7 +290,7 @@ export class AACGridCanvas extends SvgPlus {
 
         // Add logo image at the bottom right corner
         {
-            const logoImage = await loadImage(import.meta.resolve("../../Assets/Icons/logo-banner.svg"));
+            const logoImage = await loadImage(import.meta.resolve("../Assets/Icons/logo-banner.svg"));
             if (logoImage) {
                 const logoHeight = this.footer * 0.9;
                 const logoWidth = (logoImage.naturalWidth / logoImage.naturalHeight) * logoHeight;
@@ -302,7 +302,7 @@ export class AACGridCanvas extends SvgPlus {
 
         let textX = 0;
         {
-            const logoImage = await loadImage(import.meta.resolve("../../Assets/aac-banner.svg"));
+            const logoImage = await loadImage(import.meta.resolve("../Assets/aac-banner.svg"));
             if (logoImage) {
                 const logoHeight = this.footer * 0.9;
                 const logoWidth = (logoImage.naturalWidth / logoImage.naturalHeight) * logoHeight;

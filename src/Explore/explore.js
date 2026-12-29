@@ -1,4 +1,4 @@
-import { AACGrid, AACGridWrapper } from "../AACWebComponent/aac.js";
+import { AACGrid, AACGridWrapper } from "../Utils/AAC/aac.js";
 import { AutoPosition, ContextMenu } from "../ContextMenu/context-menu.js";
 import { 
     BoardMetadata, 
@@ -105,19 +105,19 @@ class BoardCard extends SvgPlus {
             ...(user === owner ? [
                 {
                     label: "Open in Files",
-                    icon: "<i-bw folder-bw></i-bw>",
+                    icon: '<i-bw i="folder-bw"></i-bw>',
                     action: this.openInFileSystem.bind(this)
                 },
                 {
                     label: "Open in Editor",
-                    icon: "<i-bw edit></i-bw>",
+                    icon: '<i-bw i="edit"></i-bw>',
                     action: () => openEditor(boardID)
                 },
                 "seperator"
             ] : []),
             {
                 label: "Open in Viewer",
-                icon: "<i-bw view></i-bw>",
+                icon: '<i-bw i="view"></i-bw>',
                 action: () => {
                     openViewer(boardID);
                 }
@@ -125,7 +125,7 @@ class BoardCard extends SvgPlus {
             ...(effectivePublic ? [
                 {
                     label: "Share",
-                    icon: "<i-bw share></i-bw>",
+                    icon: '<i-bw i="share"></i-bw>',
                     action: () => {
                         navigator.share({
                             title: path.name,

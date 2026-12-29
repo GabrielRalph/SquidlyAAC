@@ -482,7 +482,8 @@ input:focus {
 /* ~~~~~~~~~~~~~~ Image List (in Tool Bar) ~~~~~~~~~~~~~~ */
 
 .image-list {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr;
     padding: 0.25em;
     margin: 0.4em 0.4em;
     border: var(--panel-border);
@@ -494,6 +495,11 @@ input:focus {
 }
 .image-list > .fast-find-symbol-list {
     display: flex;
+}
+.image-list > .fast-find-symbol-list .image-box {
+    flex: 0 0 auto;  
+    height: 100%;   
+    width: auto;  
 }
 .fast-find-symbol-list .image-box:hover::before {
     display: none;

@@ -1,5 +1,5 @@
 import * as FB from "../src/Firebase/firebase.js";
-import { AACBoard, AACGridWrapper } from "../src/AACWebComponent/aac.js";
+import { AACBoard, AACGridWrapper } from "../src/Utils/AAC/aac.js";
 import { 
     addBoardToRecent,
     BoardSetWatcher, 
@@ -22,7 +22,7 @@ changeVoice(voice);
 
 const ERROR_SCREENS = {
     404: `
-    <i-bw no-board></i-bw>
+    <i-bw i="no-board"></i-bw>
     <h1>
         Missing Board
     </h1>
@@ -36,7 +36,7 @@ const ERROR_SCREENS = {
     </p>
     `,
     403: `
-    <i-bw lock></i-bw>
+    <i-bw i="lock"></i-bw>
     <h1>
         Locked Board
     </h1>
@@ -49,7 +49,7 @@ const ERROR_SCREENS = {
     </p>
     `,
     500:`
-    <i-bw error></i-bw>
+    <i-bw i="error"></i-bw>
     <h1>Something went wrong.</h1>
     <p>
         An unexpected error occurred while <br>
@@ -58,7 +58,7 @@ const ERROR_SCREENS = {
     </p>
     `,
     204:`
-    <i-bw empty></i-bw>
+    <i-bw i="empty"></i-bw>
     <h1>        
         No Content  <br> 
         Available
@@ -71,7 +71,7 @@ const ERROR_SCREENS = {
     </p>
     `,
     400: `
-    <i-bw no-board></i-bw>
+    <i-bw i="no-board"></i-bw>
     <h1>
         Missing Board ID
     </h1>
@@ -83,7 +83,7 @@ const ERROR_SCREENS = {
     </p>
     `,
     410: `
-    <i-bw deleted-board></i-bw>
+    <i-bw i="deleted-board"></i-bw>
     <h1>
         Board Deleted
     </h1>
@@ -241,7 +241,7 @@ class AACViewer extends ShadowElement {
 
     static get usedStyleSheets() {
         return [
-            import.meta.resolve("../Assets/AACIcons/icons.css"),
+            import.meta.resolve("../src/Utils/AAC/ICSS_Icons/icons.css"),
             import.meta.resolve("./index.css")
         ]
     }
